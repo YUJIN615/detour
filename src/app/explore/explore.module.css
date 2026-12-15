@@ -1,0 +1,117 @@
+.page {
+  padding-top: 24px;
+  word-break: keep-all;
+}
+.page h1 {
+  font-size: clamp(21px, 6vw, 26px);
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 7px;
+  margin: 18px 0 22px;
+}
+.filters button {
+  grid-column: span 3;
+  padding: 7px 0;
+  border-radius: 30px;
+  border: 1px solid var(--color-line);
+  font-size: 13px;
+  min-height: 36px;
+  background: var(--color-card);
+}
+.filters button:nth-child(-n + 3) {
+  grid-column: span 4;
+}
+.filters [aria-pressed='true'] {
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-cream);
+}
+.list {
+  display: grid;
+  gap: 20px;
+}
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+.copy {
+  padding: 18px 20px 4px;
+}
+.meta,
+.meta span,
+.copy summary,
+.save {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.meta,
+.copy summary {
+  justify-content: space-between;
+}
+.meta {
+  font-size: 12px;
+  font-weight: 650;
+}
+.meta span:last-child {
+  font-weight: 500;
+  color: #5a695f;
+}
+.copy h2 {
+  font-size: 19px;
+  font-weight: 780;
+  line-height: 1.45;
+  letter-spacing: -0.035em;
+  margin: 6px 0;
+}
+.copy p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #536457;
+}
+.copy details {
+  margin-top: 16px;
+  border-top: 1px solid var(--color-line);
+}
+.copy summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  min-height: 48px;
+  list-style: none;
+}
+.copy summary::-webkit-details-marker {
+  display: none;
+}
+.copy details[open] summary svg {
+  transform: rotate(180deg);
+}
+.save,
+.saved {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--color-card);
+  border-radius: 24px;
+}
+.save {
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+}
+.save:disabled,
+.saved {
+  background: var(--color-forest);
+  color: white;
+}
+.saved {
+  right: auto;
+  left: 12px;
+  font-size: 11px;
+  padding: 6px 10px;
+}

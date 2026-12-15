@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>DETOUR · 탐험 성향 테스트 가이드</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f5ec;
+      color: #293f34;
+      font:
+        15px/1.65 system-ui,
+        sans-serif;
+      word-break: keep-all;
+    }
+    main {
+      width: min(1100px, 92%);
+      margin: auto;
+      padding-bottom: 70px;
+    }
+    header {
+      padding: 42px 0 24px;
+      border-bottom: 1px solid #b7c3af;
+    }
+    strong,
+    small {
+      font: 700 13px monospace;
+      letter-spacing: 0.13em;
+    }
+    strong {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    strong:before {
+      content: '';
+      height: 23px;
+      width: 16px;
+      border: 4px solid;
+      border-bottom: 0;
+      border-radius: 14px 14px 0 0;
+      background: #f0c985;
+    }
+    h1 {
+      font-size: clamp(27px, 5vw, 44px);
+      letter-spacing: -0.05em;
+      line-height: 1.25;
+      margin: 24px 0 12px;
+    }
+    p {
+      margin: 6px 0;
+      color: #516352;
+    }
+    nav,
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    a,
+    select,
+    input,
+    button {
+      font: inherit;
+      color: inherit;
+      background: #fffef8;
+      padding: 9px 15px;
+      border: 1px solid #bdc9b7;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    a:hover,
+    button:hover {
+      background: #dae5ca;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    input {
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+    h2 {
+      margin: 42px 0 10px;
+      font-size: 25px;
+      letter-spacing: -0.04em;
+    }
+    h2 small {
+      color: #a3552f;
+      margin-right: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    article {
+      background: #fffef9;
+      border: 1px solid #d5daca;
+      border-radius: 16px;
+      padding: 20px;
+      break-inside: avoid;
+    }
+    h3 {
+      font-size: 17px;
+      line-height: 1.5;
+      margin: 6px 0 14px;
+    }
+    article small {
+      color: #617659;
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid #e8eadf;
+    }
+    .option span {
+      flex: 1;
+    }
+    .option b {
+      color: #657e58;
+    }
+    em {
+      background: #e8efdc;
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 13px;
+      font-style: normal;
+    }
+    article p {
+      font-size: 14px;
+    }
+    .formula {
+      background: #304b3d;
+      padding: 20px;
+      border-radius: 12px;
+      color: white;
+      margin: 16px 0;
+    }
+    .formula p {
+      color: #e2ebd6;
+      font-size: 14px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+    }
+    td,
+    th {
+      padding: 13px;
+      text-align: left;
+      border-bottom: 1px solid #d1d9ca;
+    }
+    th {
+      background: #e0e8d5;
+    }
+    td:first-child {
+      width: 23%;
+      font-weight: 650;
+    }
+    td:nth-child(2) {
+      width: 23%;
+    }
+    td p {
+      font-size: 13px;
+    }
+    tr {
+      break-inside: avoid;
+    }
+    #count {
+      margin: 15px 0;
+      font-weight: 600;
+    }
+    tr[hidden] {
+      display: none;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #af6133;
+    }
+    @media (max-width: 740px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      article {
+        padding: 16px;
+      }
+      nav a {
+        font-size: 13px;
+        padding: 8px;
+      }
+      select {
+        flex: 1;
+        padding: 8px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      thead {
+        display: none;
+      }
+      td,
+      td:first-child,
+      td:nth-child(2) {
+        display: block;
+        width: 100%;
+        padding: 3px;
+        border: 0;
+      }
+      tr {
+        display: block;
+        padding: 14px 0;
+        border-bottom: 1px solid #bdc9b7;
+      }
+      td:before {
+        content: attr(data-label);
+        color: #637955;
+        font-size: 12px;
+        display: block;
+      }
+      td:first-child {
+        font-size: 17px;
+      }
+    }
+    @media print {
+      nav,
+      .filters,
+      #count {
+        display: none;
+      }
+      body {
+        background: white;
+        font-size: 11px;
+      }
+      main {
+        width: 100%;
+      }
+      h2 {
+        break-after: avoid;
+      }
+      article {
+        padding: 10px;
+      }
+      .grid {
+        display: block;
+      }
+      article {
+        margin-bottom: 8px;
+      }
+      tr[hidden] {
+        display: table-row;
+      }
+      .formula,
+      .formula p {
+        color: #222;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <strong>DETOUR</strong>
+      <h1>탐험 성향 테스트 가이드</h1>
+      <p>12개 문항 · 40개 선택지 · 8가지 성향 · 56가지 복합 유형</p>
+      <nav>
+        <a href="#questions">문항과 선택지</a><a href="#scores">채점 기준</a
+        ><a href="#types">전체 결과</a>
+      </nav>
+    </header>
+    <h2 id="questions"><small>01</small>당신이 끌리는 세계</h2>
+    <p>선택한 답변에 해당하는 성향에 1점을 더해요.</p>
+    <div class="grid">
+      <article>
+        <small>Q01　</small>
+        <h3>
+          어느 날, 아무런 계획 없이 하루가 생겼어요. 무엇이 가장 기대되나요?
+        </h3>
+        <div class="option">
+          <b>A</b><span>한 번도 가보지 않은 곳으로 떠나기</span><em>탐험가</em>
+        </div>
+        <div class="option">
+          <b>B</b><span>상상 속 세계에 푹 빠져보기</span><em>몽상가</em>
+        </div>
+        <div class="option">
+          <b>C</b><span>모르던 분야에 대해 알아보기</span><em>연구자</em>
+        </div>
+        <div class="option">
+          <b>D</b><span>손으로 무언가 만들어보기</span><em>창작자</em>
+        </div>
+      </article>
+      <article>
+        <small>Q02　</small>
+        <h3>낯선 골목에서 오래된 건물을 발견했어요. 어떤 생각이 드나요?</h3>
+        <div class="option">
+          <b>A</b><span>이 건물에는 어떤 역사가 있을까?</span><em>연구자</em>
+        </div>
+        <div class="option">
+          <b>B</b><span>영화 속 장소처럼 상상해 보고 싶다</span><em>몽상가</em>
+        </div>
+        <div class="option">
+          <b>C</b><span>빛과 분위기가 예뻐서 감상하고 싶다</span><em>감상가</em>
+        </div>
+        <div class="option">
+          <b>D</b><span>이 골목 끝에는 무엇이 있을까?</span><em>탐험가</em>
+        </div>
+      </article>
+      <article>
+        <small>Q03　</small>
+        <h3>네 개의 문 너머에 서로 다른 세계가 있어요. 어느 문을 열까요?</h3>
+        <div class="option">
+          <b>A</b><span>끝없이 이어지는 낯선 도시</span><em>탐험가</em>
+        </div>
+        <div class="option">
+          <b>B</b><span>현실의 법칙이 통하지 않는 세계</span><em>몽상가</em>
+        </div>
+        <div class="option">
+          <b>C</b><span>아름다운 빛으로 가득한 숲</span><em>감상가</em>
+        </div>
+        <div class="option">
+          <b>D</b><span>풀리지 않은 수수께끼의 방</span><em>추리자</em>
+        </div>
+      </article>
+      <article>
+        <small>Q04　</small>
+        <h3>처음 보는 체험 공간에 들어왔어요. 가장 먼저 해보고 싶은 것은?</h3>
+        <div class="option">
+          <b>A</b><span>직접 새로운 물건 만들어보기</span><em>창작자</em>
+        </div>
+        <div class="option">
+          <b>B</b><span>몸을 움직이는 새로운 도전</span><em>도전가</em>
+        </div>
+        <div class="option">
+          <b>C</b><span>숨겨진 장치와 규칙 알아내기</span><em>추리자</em>
+        </div>
+        <div class="option">
+          <b>D</b><span>함께 온 사람과 재미있는 활동하기</span><em>교류자</em>
+        </div>
+      </article>
+      <article>
+        <small>Q05　</small>
+        <h3>작은 상자에서 정체불명의 물건을 발견했어요.</h3>
+        <div class="option">
+          <b>A</b><span>이 물건의 실제 용도를 조사한다</span><em>연구자</em>
+        </div>
+        <div class="option">
+          <b>B</b><span>물건에 얽힌 가상의 이야기를 만든다</span><em>몽상가</em>
+        </div>
+        <div class="option">
+          <b>C</b><span>여러 단서를 조합해 정체를 추리한다</span><em>추리자</em>
+        </div>
+        <div class="option">
+          <b>D</b><span>다른 물건과 조합해 새로운 것을 만든다</span
+          ><em>창작자</em>
+        </div>
+      </article>
+      <article>
+        <small>Q06　</small>
+        <h3>가까운 곳으로 나들이를 간다면 어떤 순간이 가장 좋을까요?</h3>
+        <div class="option">
+          <b>A</b><span>처음 보는 풍경을 발견했을 때</span><em>탐험가</em>
+        </div>
+        <div class="option">
+          <b>B</b><span>바람과 소리, 햇살이 완벽할 때</span><em>감상가</em>
+        </div>
+        <div class="option">
+          <b>C</b><span>어려운 활동을 성공했을 때</span><em>도전가</em>
+        </div>
+        <div class="option">
+          <b>D</b><span>함께 웃고 이야기를 나눌 때</span><em>교류자</em>
+        </div>
+      </article>
+      <article>
+        <small>Q07　</small>
+        <h3>오늘의 활동이 끝났어요. 어떤 기억이 남으면 좋겠나요?</h3>
+        <div class="option">
+          <b>A</b><span>내가 직접 만들어낸 특별한 무언가</span><em>창작자</em>
+        </div>
+        <div class="option">
+          <b>B</b><span>오랫동안 기억하고 싶은 아름다운 순간</span
+          ><em>감상가</em>
+        </div>
+        <div class="option">
+          <b>C</b><span>이전에는 몰랐던 흥미로운 사실</span><em>연구자</em>
+        </div>
+        <div class="option">
+          <b>D</b><span>함께 경험한 재미있는 이야기</span><em>교류자</em>
+        </div>
+      </article>
+      <article>
+        <small>Q08　</small>
+        <h3>어떤 초대장이 가장 궁금한가요?</h3>
+        <div class="option">
+          <b>A</b><span>아무도 모르는 목적지로의 초대</span><em>탐험가</em>
+        </div>
+        <div class="option">
+          <b>B</b><span>제한 시간 안에 해결하는 비밀 미션</span><em>추리자</em>
+        </div>
+        <div class="option">
+          <b>C</b><span>한 번도 해본 적 없는 신체적 도전</span><em>도전가</em>
+        </div>
+        <div class="option">
+          <b>D</b><span>다른 세계의 인물이 되어보는 하루</span><em>몽상가</em>
+        </div>
+      </article>
+    </div>
+    <h2>당신의 경험 방식</h2>
+    <p>
+      9~12번은 경험 방식을 결정해요. 각 보기 아래에 결과 화면의 설명을 적었어요.
+    </p>
+    <div class="grid">
+      <article>
+        <small>Q09　새로움</small>
+        <h3>새로운 경험을 선택할 때 어느 쪽에 가까운가요?</h3>
+        <div class="option">
+          <b>A</b
+          ><span
+            >좋아하는 것에서 조금만 벗어나고 싶다
+            <p>→ 익숙한 것에 작은 변화를 주는 걸 좋아해요.</p></span
+          >
+        </div>
+        <div class="option">
+          <b>B</b
+          ><span
+            >완전히 예상하지 못한 것도 좋다
+            <p>→ 예상하지 못한 새로운 경험도 반가워해요.</p></span
+          >
+        </div>
+      </article>
+      <article>
+        <small>Q10　계획성</small>
+        <h3>하루의 목적지만 정해졌다면?</h3>
+        <div class="option">
+          <b>A</b
+          ><span
+            >어떻게 보낼지 미리 알고 싶다
+            <p>→ 하루를 어떻게 보낼지 미리 계획해요.</p></span
+          >
+        </div>
+        <div class="option">
+          <b>B</b
+          ><span
+            >도착해서 무엇이든 결정하고 싶다
+            <p>→ 도착해서 그때그때 마음 가는 대로 정해요.</p></span
+          >
+        </div>
+      </article>
+      <article>
+        <small>Q11　활동성</small>
+        <h3>어떤 활동을 할 때 더 몰입하나요?</h3>
+        <div class="option">
+          <b>A</b
+          ><span
+            >가만히 관찰하거나 생각하는 활동
+            <p>→ 차분히 관찰하거나 생각할 때 더 잘 몰입해요.</p></span
+          >
+        </div>
+        <div class="option">
+          <b>B</b
+          ><span
+            >움직이고 직접 체험하는 활동
+            <p>→ 몸을 움직이며 직접 해 볼 때 더 잘 몰입해요.</p></span
+          >
+        </div>
+      </article>
+      <article>
+        <small>Q12　몰입 방식</small>
+        <h3>새로운 하루를 즐기는 가장 좋은 방법은?</h3>
+        <div class="option">
+          <b>A</b
+          ><span
+            >정해진 목표 없이 자유롭게 즐기기
+            <p>→ 목표를 정하지 않고 자유롭게 즐기는 걸 좋아해요.</p></span
+          >
+        </div>
+        <div class="option">
+          <b>B</b
+          ><span
+            >미션과 목표를 하나씩 달성하기
+            <p>→ 미션을 하나씩 해낼 때 뿌듯해요.</p></span
+          >
+        </div>
+      </article>
+    </div>
+    <h2 id="scores"><small>02</small>채점 기준</h2>
+    <div class="formula">
+      <b>성향별 점수 = 선택 횟수 ÷ 해당 성향이 등장한 문항 수 × 100</b>
+      <p>
+        반올림 전 점수로 순위를 정해요. 동점이면 선택 횟수가 많은 성향을,
+        횟수까지 같으면 더 나중에 선택한 성향을 우선해요.
+      </p>
+    </div>
+    <p>
+      각 성향은 독립적으로 계산해요. 예를 들어 감상가를 4번 중 3번, 탐험가를 5번
+      중 3번 선택하면 각각 75%와 60%예요.
+    </p>
+    <br />
+    <div class="grid">
+      <article>
+        <h3>탐험가　<em>최대 5점</em></h3>
+        <p>등장 문항 1, 2, 3, 6, 8번 · 1회 선택 시 20.0%</p>
+        낯선 골목이나 처음 내려보는 역에서 새로운 발견을 즐겨요.
+        <p>추천 · 한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+      </article>
+      <article>
+        <h3>몽상가　<em>최대 5점</em></h3>
+        <p>등장 문항 1, 2, 3, 5, 8번 · 1회 선택 시 20.0%</p>
+        익숙한 풍경에 다른 세계를 겹쳐 보고, 일상에서 이야기를 발견해요.
+        <p>추천 · 평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+      </article>
+      <article>
+        <h3>연구자　<em>최대 4점</em></h3>
+        <p>등장 문항 1, 2, 5, 7번 · 1회 선택 시 25.0%</p>
+        늘 보던 물건이나 장소에서도 오래 따라가고 싶은 질문을 발견해요.
+        <p>추천 · 동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+      </article>
+      <article>
+        <h3>창작자　<em>최대 4점</em></h3>
+        <p>등장 문항 1, 4, 5, 7번 · 1회 선택 시 25.0%</p>
+        떠오른 아이디어를 손으로 만들어 볼 때 즐거움을 느껴요.
+        <p>추천 · 동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+      </article>
+      <article>
+        <h3>감상가　<em>최대 4점</em></h3>
+        <p>등장 문항 2, 3, 6, 7번 · 1회 선택 시 25.0%</p>
+        빛과 소리, 공기의 온도처럼 지나치기 쉬운 순간에 마음이 머물러요.
+        <p>추천 · 산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+      </article>
+      <article>
+        <h3>도전가　<em>최대 3점</em></h3>
+        <p>등장 문항 4, 6, 8번 · 1회 선택 시 33.3%</p>
+        처음 해보는 활동에 몸을 움직이고 작은 목표를 이루는 게 즐거워요.
+        <p>추천 · 가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+      </article>
+      <article>
+        <h3>추리자　<em>최대 4점</em></h3>
+        <p>등장 문항 3, 4, 5, 8번 · 1회 선택 시 25.0%</p>
+        흩어진 단서를 연결하고 숨은 규칙을 발견하는 과정에 몰입해요.
+        <p>추천 · 거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+      </article>
+      <article>
+        <h3>교류자　<em>최대 3점</em></h3>
+        <p>등장 문항 4, 6, 7번 · 1회 선택 시 33.3%</p>
+        함께 보고 서로 다른 감상을 주고받을 때 경험이 더 풍성해져요.
+        <p>추천 · 친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+      </article>
+    </div>
+    <h2 id="types"><small>03</small>전체 결과</h2>
+    <p>
+      점수 1위가 대표 성향, 2위가 보조 성향이에요. 결과 이름과 두 성향의 추천
+      활동을 함께 확인해 보세요.
+    </p>
+    <div class="filters">
+      <input
+        type="search"
+        aria-label="결과 검색"
+        placeholder="성향, 결과 이름, 활동 검색"
+      /><select aria-label="대표 성향">
+        <option value="">대표 전체</option>
+        <option value="탐험가">대표 · 탐험가</option>
+        <option value="몽상가">대표 · 몽상가</option>
+        <option value="연구자">대표 · 연구자</option>
+        <option value="창작자">대표 · 창작자</option>
+        <option value="감상가">대표 · 감상가</option>
+        <option value="도전가">대표 · 도전가</option>
+        <option value="추리자">대표 · 추리자</option>
+        <option value="교류자">대표 · 교류자</option></select
+      ><select aria-label="보조 성향">
+        <option value="">보조 전체</option>
+        <option value="탐험가">보조 · 탐험가</option>
+        <option value="몽상가">보조 · 몽상가</option>
+        <option value="연구자">보조 · 연구자</option>
+        <option value="창작자">보조 · 창작자</option>
+        <option value="감상가">보조 · 감상가</option>
+        <option value="도전가">보조 · 도전가</option>
+        <option value="추리자">보조 · 추리자</option>
+        <option value="교류자">보조 · 교류자</option></select
+      ><button type="button">초기화</button>
+    </div>
+    <div id="count" role="status">전체 56개</div>
+    <table>
+      <thead>
+        <tr>
+          <th>결과 이름</th>
+          <th>대표 × 보조</th>
+          <th>추천 활동</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-a="탐험가" data-b="몽상가">
+          <td>상상에 날개를 다는 탐험가</td>
+          <td data-label="대표 × 보조">탐험가 × 몽상가</td>
+          <td data-label="추천 활동">
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+          </td>
+        </tr>
+        <tr data-a="탐험가" data-b="연구자">
+          <td>질문을 따라가는 탐험가</td>
+          <td data-label="대표 × 보조">탐험가 × 연구자</td>
+          <td data-label="추천 활동">
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+          </td>
+        </tr>
+        <tr data-a="탐험가" data-b="창작자">
+          <td>아이디어를 빚는 탐험가</td>
+          <td data-label="대표 × 보조">탐험가 × 창작자</td>
+          <td data-label="추천 활동">
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+          </td>
+        </tr>
+        <tr data-a="탐험가" data-b="감상가">
+          <td>순간을 수집하는 탐험가</td>
+          <td data-label="대표 × 보조">탐험가 × 감상가</td>
+          <td data-label="추천 활동">
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+          </td>
+        </tr>
+        <tr data-a="탐험가" data-b="도전가">
+          <td>한계에 도전하는 탐험가</td>
+          <td data-label="대표 × 보조">탐험가 × 도전가</td>
+          <td data-label="추천 활동">
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+          </td>
+        </tr>
+        <tr data-a="탐험가" data-b="추리자">
+          <td>단서를 쫓는 탐험가</td>
+          <td data-label="대표 × 보조">탐험가 × 추리자</td>
+          <td data-label="추천 활동">
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+          </td>
+        </tr>
+        <tr data-a="탐험가" data-b="교류자">
+          <td>사람을 잇는 탐험가</td>
+          <td data-label="대표 × 보조">탐험가 × 교류자</td>
+          <td data-label="추천 활동">
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+          </td>
+        </tr>
+        <tr data-a="몽상가" data-b="탐험가">
+          <td>낯선 길을 찾는 몽상가</td>
+          <td data-label="대표 × 보조">몽상가 × 탐험가</td>
+          <td data-label="추천 활동">
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+          </td>
+        </tr>
+        <tr data-a="몽상가" data-b="연구자">
+          <td>질문을 따라가는 몽상가</td>
+          <td data-label="대표 × 보조">몽상가 × 연구자</td>
+          <td data-label="추천 활동">
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+          </td>
+        </tr>
+        <tr data-a="몽상가" data-b="창작자">
+          <td>아이디어를 빚는 몽상가</td>
+          <td data-label="대표 × 보조">몽상가 × 창작자</td>
+          <td data-label="추천 활동">
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+          </td>
+        </tr>
+        <tr data-a="몽상가" data-b="감상가">
+          <td>순간을 수집하는 몽상가</td>
+          <td data-label="대표 × 보조">몽상가 × 감상가</td>
+          <td data-label="추천 활동">
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+          </td>
+        </tr>
+        <tr data-a="몽상가" data-b="도전가">
+          <td>한계에 도전하는 몽상가</td>
+          <td data-label="대표 × 보조">몽상가 × 도전가</td>
+          <td data-label="추천 활동">
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+          </td>
+        </tr>
+        <tr data-a="몽상가" data-b="추리자">
+          <td>단서를 쫓는 몽상가</td>
+          <td data-label="대표 × 보조">몽상가 × 추리자</td>
+          <td data-label="추천 활동">
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+          </td>
+        </tr>
+        <tr data-a="몽상가" data-b="교류자">
+          <td>사람을 잇는 몽상가</td>
+          <td data-label="대표 × 보조">몽상가 × 교류자</td>
+          <td data-label="추천 활동">
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+          </td>
+        </tr>
+        <tr data-a="연구자" data-b="탐험가">
+          <td>낯선 길을 찾는 연구자</td>
+          <td data-label="대표 × 보조">연구자 × 탐험가</td>
+          <td data-label="추천 활동">
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+          </td>
+        </tr>
+        <tr data-a="연구자" data-b="몽상가">
+          <td>상상에 날개를 다는 연구자</td>
+          <td data-label="대표 × 보조">연구자 × 몽상가</td>
+          <td data-label="추천 활동">
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+          </td>
+        </tr>
+        <tr data-a="연구자" data-b="창작자">
+          <td>아이디어를 빚는 연구자</td>
+          <td data-label="대표 × 보조">연구자 × 창작자</td>
+          <td data-label="추천 활동">
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+          </td>
+        </tr>
+        <tr data-a="연구자" data-b="감상가">
+          <td>순간을 수집하는 연구자</td>
+          <td data-label="대표 × 보조">연구자 × 감상가</td>
+          <td data-label="추천 활동">
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+          </td>
+        </tr>
+        <tr data-a="연구자" data-b="도전가">
+          <td>한계에 도전하는 연구자</td>
+          <td data-label="대표 × 보조">연구자 × 도전가</td>
+          <td data-label="추천 활동">
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+          </td>
+        </tr>
+        <tr data-a="연구자" data-b="추리자">
+          <td>단서를 쫓는 연구자</td>
+          <td data-label="대표 × 보조">연구자 × 추리자</td>
+          <td data-label="추천 활동">
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+          </td>
+        </tr>
+        <tr data-a="연구자" data-b="교류자">
+          <td>사람을 잇는 연구자</td>
+          <td data-label="대표 × 보조">연구자 × 교류자</td>
+          <td data-label="추천 활동">
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+          </td>
+        </tr>
+        <tr data-a="창작자" data-b="탐험가">
+          <td>낯선 길을 찾는 창작자</td>
+          <td data-label="대표 × 보조">창작자 × 탐험가</td>
+          <td data-label="추천 활동">
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+          </td>
+        </tr>
+        <tr data-a="창작자" data-b="몽상가">
+          <td>상상에 날개를 다는 창작자</td>
+          <td data-label="대표 × 보조">창작자 × 몽상가</td>
+          <td data-label="추천 활동">
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+          </td>
+        </tr>
+        <tr data-a="창작자" data-b="연구자">
+          <td>질문을 따라가는 창작자</td>
+          <td data-label="대표 × 보조">창작자 × 연구자</td>
+          <td data-label="추천 활동">
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+          </td>
+        </tr>
+        <tr data-a="창작자" data-b="감상가">
+          <td>순간을 수집하는 창작자</td>
+          <td data-label="대표 × 보조">창작자 × 감상가</td>
+          <td data-label="추천 활동">
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+          </td>
+        </tr>
+        <tr data-a="창작자" data-b="도전가">
+          <td>한계에 도전하는 창작자</td>
+          <td data-label="대표 × 보조">창작자 × 도전가</td>
+          <td data-label="추천 활동">
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+          </td>
+        </tr>
+        <tr data-a="창작자" data-b="추리자">
+          <td>단서를 쫓는 창작자</td>
+          <td data-label="대표 × 보조">창작자 × 추리자</td>
+          <td data-label="추천 활동">
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+          </td>
+        </tr>
+        <tr data-a="창작자" data-b="교류자">
+          <td>사람을 잇는 창작자</td>
+          <td data-label="대표 × 보조">창작자 × 교류자</td>
+          <td data-label="추천 활동">
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+          </td>
+        </tr>
+        <tr data-a="감상가" data-b="탐험가">
+          <td>낯선 순간을 수집하는 감상가</td>
+          <td data-label="대표 × 보조">감상가 × 탐험가</td>
+          <td data-label="추천 활동">
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+          </td>
+        </tr>
+        <tr data-a="감상가" data-b="몽상가">
+          <td>상상에 날개를 다는 감상가</td>
+          <td data-label="대표 × 보조">감상가 × 몽상가</td>
+          <td data-label="추천 활동">
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+          </td>
+        </tr>
+        <tr data-a="감상가" data-b="연구자">
+          <td>질문을 따라가는 감상가</td>
+          <td data-label="대표 × 보조">감상가 × 연구자</td>
+          <td data-label="추천 활동">
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+          </td>
+        </tr>
+        <tr data-a="감상가" data-b="창작자">
+          <td>아이디어를 빚는 감상가</td>
+          <td data-label="대표 × 보조">감상가 × 창작자</td>
+          <td data-label="추천 활동">
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+          </td>
+        </tr>
+        <tr data-a="감상가" data-b="도전가">
+          <td>한계에 도전하는 감상가</td>
+          <td data-label="대표 × 보조">감상가 × 도전가</td>
+          <td data-label="추천 활동">
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+          </td>
+        </tr>
+        <tr data-a="감상가" data-b="추리자">
+          <td>단서를 쫓는 감상가</td>
+          <td data-label="대표 × 보조">감상가 × 추리자</td>
+          <td data-label="추천 활동">
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+          </td>
+        </tr>
+        <tr data-a="감상가" data-b="교류자">
+          <td>사람을 잇는 감상가</td>
+          <td data-label="대표 × 보조">감상가 × 교류자</td>
+          <td data-label="추천 활동">
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+          </td>
+        </tr>
+        <tr data-a="도전가" data-b="탐험가">
+          <td>낯선 길을 찾는 도전가</td>
+          <td data-label="대표 × 보조">도전가 × 탐험가</td>
+          <td data-label="추천 활동">
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+          </td>
+        </tr>
+        <tr data-a="도전가" data-b="몽상가">
+          <td>상상에 날개를 다는 도전가</td>
+          <td data-label="대표 × 보조">도전가 × 몽상가</td>
+          <td data-label="추천 활동">
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+          </td>
+        </tr>
+        <tr data-a="도전가" data-b="연구자">
+          <td>질문을 따라가는 도전가</td>
+          <td data-label="대표 × 보조">도전가 × 연구자</td>
+          <td data-label="추천 활동">
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+          </td>
+        </tr>
+        <tr data-a="도전가" data-b="창작자">
+          <td>아이디어를 빚는 도전가</td>
+          <td data-label="대표 × 보조">도전가 × 창작자</td>
+          <td data-label="추천 활동">
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+          </td>
+        </tr>
+        <tr data-a="도전가" data-b="감상가">
+          <td>순간을 수집하는 도전가</td>
+          <td data-label="대표 × 보조">도전가 × 감상가</td>
+          <td data-label="추천 활동">
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+          </td>
+        </tr>
+        <tr data-a="도전가" data-b="추리자">
+          <td>단서를 쫓는 도전가</td>
+          <td data-label="대표 × 보조">도전가 × 추리자</td>
+          <td data-label="추천 활동">
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+          </td>
+        </tr>
+        <tr data-a="도전가" data-b="교류자">
+          <td>사람을 잇는 도전가</td>
+          <td data-label="대표 × 보조">도전가 × 교류자</td>
+          <td data-label="추천 활동">
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+          </td>
+        </tr>
+        <tr data-a="추리자" data-b="탐험가">
+          <td>낯선 길을 찾는 추리자</td>
+          <td data-label="대표 × 보조">추리자 × 탐험가</td>
+          <td data-label="추천 활동">
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+          </td>
+        </tr>
+        <tr data-a="추리자" data-b="몽상가">
+          <td>상상에 날개를 다는 추리자</td>
+          <td data-label="대표 × 보조">추리자 × 몽상가</td>
+          <td data-label="추천 활동">
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+          </td>
+        </tr>
+        <tr data-a="추리자" data-b="연구자">
+          <td>질문을 따라가는 추리자</td>
+          <td data-label="대표 × 보조">추리자 × 연구자</td>
+          <td data-label="추천 활동">
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+          </td>
+        </tr>
+        <tr data-a="추리자" data-b="창작자">
+          <td>아이디어를 빚는 추리자</td>
+          <td data-label="대표 × 보조">추리자 × 창작자</td>
+          <td data-label="추천 활동">
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+          </td>
+        </tr>
+        <tr data-a="추리자" data-b="감상가">
+          <td>순간을 수집하는 추리자</td>
+          <td data-label="대표 × 보조">추리자 × 감상가</td>
+          <td data-label="추천 활동">
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+          </td>
+        </tr>
+        <tr data-a="추리자" data-b="도전가">
+          <td>한계에 도전하는 추리자</td>
+          <td data-label="대표 × 보조">추리자 × 도전가</td>
+          <td data-label="추천 활동">
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+          </td>
+        </tr>
+        <tr data-a="추리자" data-b="교류자">
+          <td>사람을 잇는 추리자</td>
+          <td data-label="대표 × 보조">추리자 × 교류자</td>
+          <td data-label="추천 활동">
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+          </td>
+        </tr>
+        <tr data-a="교류자" data-b="탐험가">
+          <td>낯선 길을 찾는 교류자</td>
+          <td data-label="대표 × 보조">교류자 × 탐험가</td>
+          <td data-label="추천 활동">
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+            <p>한 번도 걷지 않은 가까운 골목에서 나만의 이정표 세 개 찾기</p>
+          </td>
+        </tr>
+        <tr data-a="교류자" data-b="몽상가">
+          <td>상상에 날개를 다는 교류자</td>
+          <td data-label="대표 × 보조">교류자 × 몽상가</td>
+          <td data-label="추천 활동">
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+            <p>평행세계의 내가 사는 동네라고 상상하며 그곳에서 엽서 쓰기</p>
+          </td>
+        </tr>
+        <tr data-a="교류자" data-b="연구자">
+          <td>질문을 따라가는 교류자</td>
+          <td data-label="대표 × 보조">교류자 × 연구자</td>
+          <td data-label="추천 활동">
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+            <p>동네의 오래된 간판 하나를 골라 이름과 유래 조사하기</p>
+          </td>
+        </tr>
+        <tr data-a="교류자" data-b="창작자">
+          <td>아이디어를 빚는 교류자</td>
+          <td data-label="대표 × 보조">교류자 × 창작자</td>
+          <td data-label="추천 활동">
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+            <p>동네에서 본 세 장면으로 가상의 작은 잡지 만들기</p>
+          </td>
+        </tr>
+        <tr data-a="교류자" data-b="감상가">
+          <td>순간을 수집하는 교류자</td>
+          <td data-label="대표 × 보조">교류자 × 감상가</td>
+          <td data-label="추천 활동">
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+            <p>산책하며 들은 소리 다섯 가지로 나만의 소리 지도 그리기</p>
+          </td>
+        </tr>
+        <tr data-a="교류자" data-b="도전가">
+          <td>한계에 도전하는 교류자</td>
+          <td data-label="대표 × 보조">교류자 × 도전가</td>
+          <td data-label="추천 활동">
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+            <p>가까운 산책로에서 아직 걸어보지 않은 오르막 코스 완주하기</p>
+          </td>
+        </tr>
+        <tr data-a="교류자" data-b="추리자">
+          <td>단서를 쫓는 교류자</td>
+          <td data-label="대표 × 보조">교류자 × 추리자</td>
+          <td data-label="추천 활동">
+            <p>친구와 각자 좋아하는 동네 풍경을 하나씩 골라 서로 안내하기</p>
+            <p>거리에서 반복해서 보이는 기호를 모아 공통점 찾아보기</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+  <script>
+    const [a, b] = document.querySelectorAll('select'),
+      q = document.querySelector('input'),
+      rows = document.querySelectorAll('tbody tr');
+    function filter() {
+      let n = 0;
+      for (const row of rows) {
+        row.hidden = !!(
+          (a.value && a.value !== row.dataset.a) ||
+          (b.value && b.value !== row.dataset.b) ||
+          !row.textContent.includes(q.value.trim())
+        );
+        if (!row.hidden) n++;
+      }
+      document.querySelector('#count').textContent = n
+        ? '전체 56개 중 ' + n + '개'
+        : '조건에 맞는 결과가 없어요.';
+    }
+    document.querySelector('.filters').oninput = filter;
+    document.querySelector('button').onclick = () => {
+      a.value = b.value = q.value = '';
+      filter();
+    };
+  </script>
+</html>
