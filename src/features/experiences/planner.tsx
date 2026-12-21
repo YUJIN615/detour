@@ -129,30 +129,17 @@ export function Planner({ random = false }: { random?: boolean }) {
           </div>
         </fieldset>
         {random && (
-          <fieldset>
-            <legend>미션은 어떻게 볼까요?</legend>
-            <div className="choice-grid">
-              {(
-                [
-                  { value: true, label: '미스터리', sub: '하나씩 공개돼요' },
-                  { value: false, label: '전체 공개', sub: '미리 보고 골라요' },
-                ] as const
-              ).map((choice) => (
-                <label key={choice.label} className="choice">
-                  <input
-                    type="radio"
-                    name="mystery"
-                    checked={mystery === choice.value}
-                    onChange={() => setMystery(choice.value)}
-                  />
-                  <span>
-                    <b>{choice.label}</b>
-                    <small>{choice.sub}</small>
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <label className="mystery-toggle">
+            <input
+              type="checkbox"
+              checked={mystery}
+              onChange={(e) => setMystery(e.target.checked)}
+            />
+            <span>
+              <b>미스터리 모드</b>
+              <small>미션을 완료할 때마다 하나씩 공개돼요</small>
+            </span>
+          </label>
         )}
         {!random && (
           <CompanionSelect
