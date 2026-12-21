@@ -83,15 +83,22 @@ export const scenes: Scene[] = [
         <title id="scene-wander">
           햇살 아래 언덕 능선을 넘어 깃발까지 이어지는 점선 길
         </title>
-        <circle cx="298" cy="34" r="17" fill="#e9c182" />
-        <path
-          d="M0 150C70 96 140 92 200 116S320 142 360 100V150Z"
-          fill="#cdd7bf"
-        />
-        <path
-          d="M0 150C80 128 160 132 230 140S330 132 360 138V150Z"
-          fill="#a8b99d"
-        />
+        <defs>
+          <clipPath id="scene-wander-clip">
+            <rect width="360" height="150" rx="18" />
+          </clipPath>
+        </defs>
+        <g clipPath="url(#scene-wander-clip)">
+          <circle cx="298" cy="34" r="17" fill="#e9c182" />
+          <path
+            d="M0 150C70 96 140 92 200 116S320 142 360 100V150Z"
+            fill="#cdd7bf"
+          />
+          <path
+            d="M0 150C80 128 160 132 230 140S330 132 360 138V150Z"
+            fill="#a8b99d"
+          />
+        </g>
         <path
           d="M22 136C80 120 140 98 190 106S260 128 312 120"
           stroke="#354a3d"
