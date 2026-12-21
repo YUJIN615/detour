@@ -1,7 +1,7 @@
 import { connection } from 'next/server';
 import Link from 'next/link';
 import { ArrowRight, Dices } from 'lucide-react';
-import { FieldMap } from '@/components/field-map';
+import { scenes } from '@/components/scenes';
 
 const messages = [
   [
@@ -26,13 +26,19 @@ const messages = [
   ],
 ];
 
-async function pickMessage() {
+async function pickToday() {
   await connection();
-  return messages[Math.floor(Math.random() * messages.length)];
+  return {
+    message: messages[Math.floor(Math.random() * messages.length)],
+    scene: scenes[Math.floor(Math.random() * scenes.length)],
+  };
 }
 
 export default async function Home() {
-  const [title, subtitle] = await pickMessage();
+  const {
+    message: [title, subtitle],
+    scene,
+  } = await pickToday();
   return (
     <div className="home-page">
       <p className="eyebrow mono">FIELD NOTES / 001</p>
@@ -41,9 +47,9 @@ export default async function Home() {
 
       <div className="map-panel">
         <span className="map-label mono" aria-hidden="true">
-          UNCHARTED
+          {scene.label}
         </span>
-        <FieldMap />
+        {scene.art}
       </div>
 
       <div className="action-stack">
