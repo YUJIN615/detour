@@ -132,10 +132,46 @@ export const scenes: Scene[] = [
         aria-labelledby="scene-mystery"
       >
         <title id="scene-mystery">
-          달과 라벤더 별 아래, 물음표 목적지로 향하는 점선 길
+          은하수와 달 아래, 물음표 목적지로 향하는 점선 길
         </title>
-        <circle cx="294" cy="38" r="24" fill="#e9c182" />
-        <circle cx="306" cy="31" r="22" fill="#fbfaf3" />
+        <defs>
+          <radialGradient id="scene-mw" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="#b8acd0" stopOpacity=".32" />
+            <stop offset="1" stopColor="#b8acd0" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse
+          cx="185"
+          cy="52"
+          rx="165"
+          ry="30"
+          fill="url(#scene-mw)"
+          transform="rotate(-10 185 52)"
+        />
+        <g fill="#b8acd0">
+          <circle cx="40" cy="80" r="1.2" />
+          <circle cx="62" cy="72" r=".9" opacity=".7" />
+          <circle cx="80" cy="64" r="1.4" />
+          <circle cx="98" cy="60" r="1" opacity=".6" />
+          <circle cx="120" cy="55" r="1.5" />
+          <circle cx="140" cy="50" r="1" opacity=".7" />
+          <circle cx="158" cy="46" r="1.3" />
+          <circle cx="176" cy="44" r=".9" opacity=".6" />
+          <circle cx="196" cy="40" r="1.4" />
+          <circle cx="214" cy="38" r="1" opacity=".7" />
+          <circle cx="232" cy="34" r="1.2" />
+          <circle cx="250" cy="31" r=".9" opacity=".6" />
+          <circle cx="150" cy="62" r=".8" opacity=".55" />
+          <circle cx="110" cy="70" r=".9" opacity=".55" />
+          <circle cx="202" cy="54" r=".8" opacity=".55" />
+          <circle cx="242" cy="46" r="1.1" opacity=".7" />
+        </g>
+        <circle cx="132" cy="38" r="1.3" fill="#e9c182" />
+        <circle cx="220" cy="24" r="1.1" fill="#e9c182" opacity=".8" />
+        <path
+          d="M300 15A24 24 0 1 0 300 61A26 26 0 0 1 300 15Z"
+          fill="#e9c182"
+        />
         <g stroke="#b8acd0" strokeWidth="1.6" strokeLinecap="round">
           <path d="M62 28v9m-4.5-4.5h9M118 52v9m-4.5-4.5h9M224 30v9m-4.5-4.5h9" />
         </g>
@@ -198,12 +234,19 @@ export const scenes: Scene[] = [
           <ellipse cx="111" cy="130" rx="60" ry="17" />
           <ellipse cx="112" cy="132" rx="32" ry="9" />
         </g>
-        <g fill="#dfe6d3">
-          <ellipse cx="112" cy="44" rx="23" ry="9" />
-          <ellipse cx="130" cy="39" rx="16" ry="8" />
-          <ellipse cx="96" cy="41" rx="14" ry="7" />
-          <ellipse cx="206" cy="64" rx="17" ry="7" />
-          <ellipse cx="218" cy="60" rx="11" ry="6" />
+        <g fill="#e4e8d8">
+          <ellipse cx="113" cy="48" rx="34" ry="13" />
+          <ellipse cx="137" cy="42" rx="24" ry="11" />
+          <ellipse cx="91" cy="45" rx="20" ry="10" />
+          <ellipse cx="212" cy="70" rx="25" ry="10" />
+          <ellipse cx="228" cy="64" rx="16" ry="8" />
+        </g>
+        <g fill="#ffffff">
+          <ellipse cx="112" cy="45" rx="34" ry="13" />
+          <ellipse cx="136" cy="39" rx="24" ry="11" />
+          <ellipse cx="90" cy="42" rx="20" ry="10" />
+          <ellipse cx="211" cy="67" rx="25" ry="10" />
+          <ellipse cx="227" cy="61" rx="16" ry="8" />
         </g>
         <path
           d="M70 130C140 120 210 92 266 70"
