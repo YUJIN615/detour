@@ -6,50 +6,56 @@
 
 ## 시작하기
 
-Node.js 24 이상과 npm을 사용합니다. `.nvmrc`는 24로 고정합니다.
+Node.js 24 이상과 pnpm을 사용합니다. `.nvmrc`는 24로 고정합니다.
 
 ```bash
 nvm use
-npm ci
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 [http://localhost:3000](http://localhost:3000)에서 확인합니다. 환경 변수 없이 실행됩니다.
 
 ## 명령어
 
-| 명령어           | 용도                              |
-| ---------------- | --------------------------------- |
-| `npm run dev`    | 개발 서버                         |
-| `npm run build`  | 프로덕션 빌드                     |
-| `npm start`      | 빌드된 앱 실행                    |
-| `npm run check`  | ESLint, TypeScript, Prettier 확인 |
-| `npm run format` | 코드 포맷 정리                    |
+| 명령어            | 용도                              |
+| ----------------- | --------------------------------- |
+| `pnpm dev`        | 개발 서버                         |
+| `pnpm build`      | 프로덕션 빌드                     |
+| `pnpm start`      | 빌드된 앱 실행                    |
+| `pnpm run check`  | ESLint, TypeScript, Prettier 확인 |
+| `pnpm run format` | 코드 포맷 정리                    |
 
 ## 구성
 
-Next.js App Router, React, TypeScript, Tailwind CSS 4, Lucide 아이콘을 사용합니다. 잠금 파일은 `package-lock.json`을 기준으로 합니다.
+Next.js App Router, React, TypeScript, Tailwind CSS 4, Lucide 아이콘을 사용합니다. 잠금 파일은 `pnpm-lock.yaml`을 기준으로 합니다.
 
 ```text
 src/
   app/                   # 라우트, 메타데이터, 공통 스타일
+    explore/             # 기념일 엽서 탐색 탭
+    collection/[slug]/   # 경험 도감 상세(체크리스트·메모)
   components/            # 공통 앱 프레임과 탐험 지도 SVG
-  features/experiences/  # 샘플 데이터, 탐험 입력/결과, 로컬 저장
+  features/
+    experiences/         # 활동 카탈로그, 추천, 플래너, 도감, 로컬 저장
+    personality/         # 성향 테스트 문항·결과·저장
   types/                 # 경험과 추천 조건의 타입
+scripts/                 # Node 버전을 맞춰 next를 실행하는 래퍼
 docs/
   product.md             # 기존 ChatGPT 기획을 정리한 제품 기준
   design.md              # Soft Adventure 디자인 토큰과 UX 기준
 ```
 
-## 초기 세팅 범위
+## 현재 구현 범위
 
-- `/`: Soft Adventure 컨셉의 모바일 퍼스트 홈. 계획 짜기와 랜덤 선택이 주요 진입점입니다.
-- `/plan`: 시간·동행자 입력과 샘플 퀘스트 미리보기.
-- `/random`: 시간만 선택하는 랜덤 샘플 퀘스트 미리보기.
-- `/collection`: 브라우저에 저장한 활동 목록. 새로고침 후에도 유지됩니다.
-- `/profile`: 성향 테스트와 기본 설정을 위한 안내 화면.
+- `/`: 랜덤 카피와 두 진입점(계획 짜기·랜덤 선택)의 모바일 퍼스트 홈.
+- `/plan`: 성향 매칭(가깝게·섞어서·랜덤), 시간·동행자, 실내외·새로움·예산·날씨·이벤트 세부 옵션으로 활동 추천.
+- `/random`: 시간만 고르고 나머지는 우연에 맡기는 추천.
+- `/explore`: 기념일·연말 같은 특별한 날을 위한 엽서형 추천.
+- `/collection`: 저장한 활동 목록. `/collection/[slug]` 상세에서 체크리스트 진행, 활동 날짜, 메모를 기록합니다.
+- `/profile`: 탐험 성향 테스트와 결과 카드.
 
-현재 샘플 선택에는 **시간 조건만 반영**됩니다. 동행자 입력은 향후 추천 연동을 위한 UI입니다. AI 생성, 로그인, 서버 DB, 실제 장소·지도·날씨 연동, 성향 테스트, 퀘스트 완료·사진·메모 기록은 아직 구현하지 않았습니다. 브라우저 저장 데이터는 기기나 계정 간 동기화되지 않습니다.
+활동은 성향·장소·시간·비용 메타데이터를 가진 정적 카탈로그(100여 개)에서 추천합니다. 서버 기반 생성·검증, 로그인, 실제 장소·지도·날씨 연동은 아직 없으며, 저장 데이터는 브라우저(localStorage)에만 보관되어 기기 간 동기화되지 않습니다.
 
 ## 이어서 개발하기
 
