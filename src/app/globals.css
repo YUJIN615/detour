@@ -677,9 +677,9 @@ button:disabled {
 }
 .arch-scene {
   display: block;
-  width: 100%;
+  width: 86%;
   height: auto;
-  margin: 22px 0 0;
+  margin: 22px auto 0;
 }
 .arch-caption {
   margin: 10px 0 0;
