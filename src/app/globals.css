@@ -657,8 +657,10 @@ button:disabled {
   background: var(--color-card);
 }
 .saved-card > .mono {
+  display: block;
   font-size: 9px;
   letter-spacing: 0.16em;
+  height: 20px;
   color: #8a6b35;
 }
 .saved-card .result-meta {

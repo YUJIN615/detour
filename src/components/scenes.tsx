@@ -142,65 +142,66 @@ export const scenes: Scene[] = [
           은하수와 달 아래, 물음표 목적지로 향하는 점선 길
         </title>
         <defs>
-          <radialGradient id="scene-mw" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stopColor="#b8acd0" stopOpacity=".32" />
-            <stop offset="1" stopColor="#b8acd0" stopOpacity="0" />
-          </radialGradient>
+          <filter
+            id="scene-mw-soft"
+            x="-30%"
+            y="-30%"
+            width="160%"
+            height="160%"
+          >
+            <feGaussianBlur stdDeviation="5" />
+          </filter>
         </defs>
-        <ellipse
-          cx="180"
-          cy="62"
-          rx="215"
-          ry="34"
-          fill="url(#scene-mw)"
-          transform="rotate(-14 180 62)"
-        />
-        <ellipse
-          cx="150"
-          cy="74"
-          rx="150"
-          ry="18"
-          fill="url(#scene-mw)"
-          transform="rotate(-14 150 74)"
-          opacity=".7"
-        />
-        <g fill="#b8acd0">
-          <circle cx="40" cy="80" r="1.2" />
-          <circle cx="62" cy="72" r=".9" opacity=".7" />
-          <circle cx="80" cy="64" r="1.4" />
-          <circle cx="98" cy="60" r="1" opacity=".6" />
-          <circle cx="120" cy="55" r="1.5" />
-          <circle cx="140" cy="50" r="1" opacity=".7" />
-          <circle cx="158" cy="46" r="1.3" />
-          <circle cx="176" cy="44" r=".9" opacity=".6" />
-          <circle cx="196" cy="40" r="1.4" />
-          <circle cx="214" cy="38" r="1" opacity=".7" />
-          <circle cx="232" cy="34" r="1.2" />
-          <circle cx="250" cy="31" r=".9" opacity=".6" />
-          <circle cx="150" cy="62" r=".8" opacity=".55" />
-          <circle cx="110" cy="70" r=".9" opacity=".55" />
-          <circle cx="202" cy="54" r=".8" opacity=".55" />
-          <circle cx="242" cy="46" r="1.1" opacity=".7" />
-          <circle cx="18" cy="96" r="1.1" opacity=".7" />
-          <circle cx="34" cy="88" r="1.3" />
-          <circle cx="50" cy="86" r=".8" opacity=".5" />
-          <circle cx="12" cy="106" r=".9" opacity=".5" />
-          <circle cx="262" cy="24" r="1.2" />
-          <circle cx="252" cy="16" r=".9" opacity=".6" />
-          <circle cx="330" cy="12" r="1.3" />
-          <circle cx="342" cy="22" r="1" opacity=".7" />
-          <circle cx="350" cy="34" r=".9" opacity=".55" />
-          <circle cx="336" cy="44" r="1.1" opacity=".6" />
+        <g
+          fill="none"
+          stroke="#b8acd0"
+          strokeLinecap="round"
+          filter="url(#scene-mw-soft)"
+        >
+          <path
+            d="M-20 102C40 62 95 60 155 88C210 114 245 106 295 70C325 48 352 36 380 26"
+            strokeWidth="46"
+            strokeOpacity=".14"
+          />
+          <path
+            d="M-20 102C40 62 95 60 155 88C210 114 245 106 295 70C325 48 352 36 380 26"
+            strokeWidth="24"
+            strokeOpacity=".18"
+          />
         </g>
-        <circle cx="132" cy="38" r="1.3" fill="#e9c182" />
-        <circle cx="220" cy="24" r="1.1" fill="#e9c182" opacity=".8" />
-        <path
-          d="M300 15A24 24 0 1 0 300 61A26 26 0 0 1 300 15Z"
-          fill="#e9c182"
-        />
         <g stroke="#b8acd0" strokeWidth="1.6" strokeLinecap="round">
-          <path d="M62 28v9m-4.5-4.5h9M118 52v9m-4.5-4.5h9M224 30v9m-4.5-4.5h9" />
+          <path d="M66 39.5v9m-4.5-4.5h9M223 128.5v9m-4.5-4.5h9M314 24.5v9m-4.5-4.5h9" />
         </g>
+        <g fill="#b8acd0">
+          <circle cx="13" cy="81" r="1.0" opacity="0.59" />
+          <circle cx="28" cy="71" r="1.1" opacity="0.75" />
+          <circle cx="41" cy="67" r="1.5" opacity="0.58" />
+          <circle cx="49" cy="65" r="1.4" opacity="0.7" />
+          <circle cx="68" cy="64" r="1.3" opacity="0.77" />
+          <circle cx="82" cy="76" r="1.1" opacity="0.8" />
+          <circle cx="99" cy="63" r="1.1" opacity="0.65" />
+          <circle cx="107" cy="66" r="0.9" opacity="0.6" />
+          <circle cx="122" cy="65" r="1.5" opacity="0.55" />
+          <circle cx="134" cy="73" r="1.6" opacity="0.73" />
+          <circle cx="148" cy="76" r="1.0" opacity="0.59" />
+          <circle cx="157" cy="98" r="0.9" opacity="0.66" />
+          <circle cx="172" cy="90" r="1.2" opacity="0.86" />
+          <circle cx="185" cy="89" r="1.4" opacity="0.74" />
+          <circle cx="194" cy="107" r="1.0" opacity="0.67" />
+          <circle cx="209" cy="113" r="0.8" opacity="0.63" />
+          <circle cx="220" cy="101" r="0.9" opacity="0.75" />
+          <circle cx="225" cy="111" r="1.1" opacity="0.58" />
+          <circle cx="235" cy="99" r="1.1" opacity="0.83" />
+          <circle cx="248" cy="106" r="0.9" opacity="0.72" />
+          <circle cx="262" cy="101" r="1.5" opacity="0.66" />
+          <circle cx="262" cy="82" r="1.1" opacity="0.77" />
+          <circle cx="274" cy="81" r="0.8" />
+          <circle cx="305" cy="68" r="0.9" opacity="0.87" />
+          <circle cx="332" cy="38" r="0.9" opacity="0.74" />
+          <circle cx="341" cy="39" r="1.1" opacity="0.81" />
+        </g>
+        <circle cx="109" cy="81" r="1.3" fill="#e9c182" />
+        <circle cx="342" cy="30" r="1.1" fill="#e9c182" opacity=".8" />
         <g stroke="#a8b99d" strokeOpacity=".5" strokeWidth="1">
           <ellipse cx="90" cy="110" rx="70" ry="32" />
           <ellipse cx="91" cy="112" rx="48" ry="21" />
@@ -233,13 +234,17 @@ export const scenes: Scene[] = [
           x="296"
           y="96"
           textAnchor="middle"
-          fontFamily="ui-monospace, Consolas, monospace"
+          fontFamily="ui-monospace,Consolas,monospace"
           fontSize="16"
           fontWeight="700"
           fill="#615683"
         >
           ?
         </text>
+        <path
+          d="M300 15A24 24 0 1 0 300 61A26 26 0 0 1 300 15Z"
+          fill="#e9c182"
+        />
       </svg>
     ),
   },
