@@ -234,19 +234,9 @@ export const scenes: Scene[] = [
           <ellipse cx="111" cy="130" rx="60" ry="17" />
           <ellipse cx="112" cy="132" rx="32" ry="9" />
         </g>
-        <g fill="#e4e8d8">
-          <ellipse cx="113" cy="48" rx="34" ry="13" />
-          <ellipse cx="137" cy="42" rx="24" ry="11" />
-          <ellipse cx="91" cy="45" rx="20" ry="10" />
-          <ellipse cx="212" cy="70" rx="25" ry="10" />
-          <ellipse cx="228" cy="64" rx="16" ry="8" />
-        </g>
-        <g fill="#ffffff">
-          <ellipse cx="112" cy="45" rx="34" ry="13" />
-          <ellipse cx="136" cy="39" rx="24" ry="11" />
-          <ellipse cx="90" cy="42" rx="20" ry="10" />
-          <ellipse cx="211" cy="67" rx="25" ry="10" />
-          <ellipse cx="227" cy="61" rx="16" ry="8" />
+        <g fill="#eef2e2">
+          <path d="M70 52a16 16 0 0 1 22-18a20 20 0 0 1 36 0a16 16 0 0 1 24 18q-8 5-41 5q-33 0-41-5Z" />
+          <path d="M198 72a13 13 0 0 1 17-14a15 15 0 0 1 26 1a11 11 0 0 1 9 13q-6 4-26 4q-20 0-26-4Z" />
         </g>
         <path
           d="M70 130C140 120 210 92 266 70"
