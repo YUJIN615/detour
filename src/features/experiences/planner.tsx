@@ -179,6 +179,9 @@ export function Planner({ random = false }: { random?: boolean }) {
               <li key={quest}>{quest}</li>
             ))}
           </ol>
+          {result.eventTip && (
+            <p className="sample-notice">💡 {result.eventTip}</p>
+          )}
           <button
             className="secondary-button"
             onClick={() => {

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { ArrowLeft, ArrowRight, Compass } from 'lucide-react';
 import { ArchScene } from '@/components/arch-scene';
-import { interests, rankTraits } from './questions';
+import { interests, rankTraits, isLegacy, originalCount } from './questions';
 import { ResultCard } from './result-card';
 import styles from './quiz.module.css';
 
@@ -18,6 +18,7 @@ import {
 } from './answers';
 export function PersonalityQuiz() {
   const saved = useSyncExternalStore(subscribe, readAnswers, noAnswer);
+  const [upgrade, setUpgrade] = useState(false);
   const [step, setStep] = useState<number | null>(null);
   const [answers, setAnswers] = useState<number[]>([]);
   const [completed, setCompleted] = useState<number[] | null>(null);
@@ -39,7 +40,7 @@ export function PersonalityQuiz() {
     next[step] = index;
     setAnswers(next);
 
-    if (step < questions.length - 1) {
+    if (step < (upgrade ? interests.length : questions.length) - 1) {
       move(step + 1);
       return;
     }
@@ -56,23 +57,24 @@ export function PersonalityQuiz() {
 
   if (step !== null) {
     const question = questions[step];
+    const start = upgrade ? originalCount : 0;
+    const total = upgrade ? interests.length - start : questions.length;
+    const current = step - start + 1;
     return (
       <section className={styles.page} aria-labelledby="quiz-heading">
         <div className={styles.progress}>
           <span>
-            {step < interests.length
-              ? 'PART 1. 당신이 끌리는 세계'
-              : 'PART 2. 당신의 경험 방식'}
+            {upgrade
+              ? '추가 질문'
+              : step < interests.length
+                ? 'PART 1. 당신이 끌리는 세계'
+                : 'PART 2. 당신의 경험 방식'}
           </span>
           <span>
-            {step + 1} / {questions.length}
+            {current} / {total}
           </span>
         </div>
-        <progress
-          aria-label="문항 진행"
-          value={step + 1}
-          max={questions.length}
-        />
+        <progress aria-label="문항 진행" value={current} max={total} />
         <h1 id="quiz-heading" tabIndex={-1} ref={heading}>
           {question.prompt}
         </h1>
@@ -106,10 +108,10 @@ export function PersonalityQuiz() {
         <button
           type="button"
           className={styles.textButton}
-          onClick={() => move(step === 0 ? null : step - 1)}
+          onClick={() => move(step === start ? null : step - 1)}
         >
           <ArrowLeft size={16} aria-hidden="true" />
-          {step === 0 ? '테스트 나가기' : '이전 문항'}
+          {step === start ? '테스트 나가기' : '이전 문항'}
         </button>
       </section>
     );
@@ -124,6 +126,29 @@ export function PersonalityQuiz() {
         : secondary.modifier + ' ' + primary.name;
     return (
       <section className={styles.page} aria-labelledby="quiz-heading">
+        {isLegacy(result) && (
+          <div>
+            <p className={styles.lead}>
+              이전 테스트 결과예요. 추가 질문에 답하면 기존 답변과 함께 새로운
+              방식으로 계산해요.
+            </p>
+            <button
+              type="button"
+              className={styles.primary}
+              onClick={() => {
+                setAnswers([
+                  ...result.slice(0, originalCount),
+                  ...Array(interests.length - originalCount).fill(-1),
+                  ...result.slice(originalCount),
+                ]);
+                setUpgrade(true);
+                move(originalCount);
+              }}
+            >
+              새 질문 4개만 답하기 <ArrowRight size={17} aria-hidden />
+            </button>
+          </div>
+        )}
         <ResultCard
           ranked={ranked}
           title={title}
@@ -143,6 +168,7 @@ export function PersonalityQuiz() {
           className={styles.textButton}
           type="button"
           onClick={() => {
+            setUpgrade(false);
             setAnswers([]);
             move(0);
           }}
@@ -164,19 +190,20 @@ export function PersonalityQuiz() {
       <p className={styles.lead}>
         익숙한 일상에서도 마음이 먼저 향하는 길이 있어요.
         <br />
-        열두 가지 선택으로 내가 좋아하는 경험을 찾아보세요.
+        열여섯 가지 선택으로 내가 좋아하는 경험을 찾아보세요.
       </p>
       <button
         className={styles.primary}
         type="button"
         onClick={() => {
+          setUpgrade(false);
           setAnswers([]);
           move(0);
         }}
       >
         <Compass size={19} aria-hidden="true" /> 나의 성향 발견하기
       </button>
-      <p className={styles.kicker}>약 2분 · 정답은 없어요</p>
+      <p className={styles.kicker}>약 3분 · 정답은 없어요</p>
       <Link href="/random" className={styles.textButton}>
         먼저 탐험 떠나기 <ArrowRight size={16} aria-hidden="true" />
       </Link>

@@ -1,3 +1,4 @@
+import { catalog } from './catalog';
 import { removeSavedExperience, saveExperience } from './storage';
 import type { Experience } from '@/types/experience';
 import { events } from './filters';
@@ -17,17 +18,32 @@ export function slugFor(id: string) {
 }
 
 export function description(item: Experience) {
-  return Object.hasOwn(events, item.description.split(' · ')[0])
-    ? item.description
-    : item.description.replace(/^[^·]+ · (?=(실내|야외) · )/, '');
+  const text = item.description.replaceAll('연구자', '탐구자');
+  return Object.hasOwn(events, text.split(' · ')[0])
+    ? text
+    : text.replace(/^[^·]+ · (?=(실내|야외) · )/, '');
 }
 
 const key = (id: string) => 'detour.journal.v1.' + id;
 export function readJournal(item: Experience): Journal {
   const raw = localStorage.getItem(key(item.id));
-  if (raw) return JSON.parse(raw);
+  const activity = catalog.find((a) => a.title === item.title);
+  const steps = activity?.steps ?? item.quests;
+  if (raw) {
+    const saved: Journal = JSON.parse(raw);
+    const untouched =
+      saved.checklist.length === item.quests.length &&
+      saved.checklist.every(
+        (c, i) => !c.done && c.text === item.quests[i] && c.id === String(i),
+      );
+    if (!activity || !untouched) return saved;
+    return {
+      ...saved,
+      checklist: steps.map((text, i) => ({ id: String(i), text, done: false })),
+    };
+  }
   return {
-    checklist: item.quests.map((text, i) => ({
+    checklist: steps.map((text, i) => ({
       id: String(i),
       text,
       done: false,

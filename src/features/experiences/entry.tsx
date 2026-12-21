@@ -100,6 +100,7 @@ function Editor({ item }: { item: Experience }) {
       <p className="eyebrow mono">FIELD NOTES / MY RECORD</p>
       <h1>{item.title}</h1>
       <p className="page-description">{description(item)}</p>
+      {item.eventTip && <p className="page-description">💡 {item.eventTip}</p>}
       <div className={styles.date}>
         <label htmlFor="activity-date">활동 날짜</label>
         <input

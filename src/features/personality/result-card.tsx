@@ -1,13 +1,13 @@
 import { useState, type RefObject } from 'react';
 import { Share2 } from 'lucide-react';
 import { ArchScene } from '@/components/arch-scene';
-import { interests, preferences, traits, type rankTraits } from './questions';
+import { isLegacy, preferences, traits, type rankTraits } from './questions';
 import styles from './result.module.css';
 
 const names = {
   탐험가: 'THE EXPLORER',
   몽상가: 'THE DREAMER',
-  연구자: 'THE CURIOUS',
+  탐구자: 'THE CURIOUS',
   창작자: 'THE CREATOR',
   감상가: 'THE OBSERVER',
   도전가: 'THE CHALLENGER',
@@ -153,9 +153,9 @@ export function ResultCard({
             </div>
           ))}
           <p>
-            각 성향을 선택한 횟수를 해당 성향이 나온 문항 수로 나눠요. 동점이면
-            선택 횟수가 많은 성향을, 횟수도 같으면 더 나중에 선택한 성향을 먼저
-            표시해요.
+            {isLegacy(answers)
+              ? '기존 8개 성향 문항에서 각 성향을 선택한 횟수를 해당 성향이 나온 문항 수로 나눠요.'
+              : '앞 12문항에서 답마다 주 성향에 3점, 보조 성향 한 가지에 2점 또는 두 가지에 1점씩 더해요. 각 성향의 점수를 문항별 최고점의 합으로 나눠요. 동점이면 주 성향으로 더 많이, 더 최근에 선택한 순으로 정해요. 마지막 4문항은 경험 방식에만 반영해요.'}
           </p>
         </details>
       </section>
@@ -165,7 +165,13 @@ export function ResultCard({
           {preferences.map(({ name, descriptions }, index) => (
             <div key={name} className={styles.preference}>
               <dt>{name}</dt>
-              <dd>{descriptions[answers[interests.length + index]]}</dd>
+              <dd>
+                {
+                  descriptions[
+                    answers[answers.length - preferences.length + index]
+                  ]
+                }
+              </dd>
             </div>
           ))}
         </dl>

@@ -9,6 +9,7 @@ export interface Experience {
   minutes: number;
   estimatedCost: number;
   quests: string[];
+  eventTip?: string;
 }
 
 export interface PlanContext {

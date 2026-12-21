@@ -45,7 +45,7 @@
   justify-content: center;
   background: #354a3d;
   color: #fff;
-  margin-top: 20px;
+  margin-top: 12px;
   font-weight: 650;
 }
 .progress {
@@ -65,6 +65,8 @@
   margin: 20px 0 10px;
 }
 .option {
+  min-height: 60px;
+  padding-block: 16px;
   text-align: left;
   border: 1px solid #c0cab0;
   background: #e5ebd9;

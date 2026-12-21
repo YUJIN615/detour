@@ -1,4 +1,4 @@
-import { interests, preferences } from './questions';
+import { interests, preferences, originalCount, isLegacy } from './questions';
 export const questions = [...interests, ...preferences];
 export const key = 'detour.personality.v2';
 export const noAnswer = () => null;
@@ -20,14 +20,17 @@ export function parseAnswers(raw: string | null): number[] | null {
   if (raw === null) return null;
   try {
     const value: unknown = JSON.parse(raw);
+    if (!Array.isArray(value)) return null;
+    const schema = isLegacy(value)
+      ? [...interests.slice(0, originalCount), ...preferences]
+      : questions;
     if (
-      Array.isArray(value) &&
-      value.length === questions.length &&
+      value.length === schema.length &&
       value.every(
         (answer, index) =>
           Number.isInteger(answer) &&
           answer >= 0 &&
-          answer < questions[index].options.length,
+          answer < schema[index].options.length,
       )
     ) {
       return value;

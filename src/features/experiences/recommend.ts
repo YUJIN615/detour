@@ -1,4 +1,4 @@
-import { interests, rankTraits } from '../personality/questions';
+import { preferences, rankTraits } from '../personality/questions';
 import { catalog } from './catalog';
 import {
   occasions,
@@ -16,40 +16,6 @@ function isIndoor(venue: (typeof catalog)[number]['venue']) {
     venue === 'studio'
   );
 }
-const missions = {
-  탐험가: [
-    '처음 눈에 띈 곳에서 시작해요.',
-    '오늘 처음 발견한 것을 하나 기록해요.',
-  ],
-  몽상가: [
-    '오늘의 장면에 어울리는 주인공을 떠올려요.',
-    '이 순간이 영화라면 어떤 제목을 붙일까요?',
-  ],
-  연구자: [
-    '궁금한 점 하나를 메모해요.',
-    '새로 알게 된 사실을 한 줄로 정리해요.',
-  ],
-  창작자: [
-    '마음에 드는 색이나 단어를 하나 골라요.',
-    '오늘 본 장면을 떠올리며 작은 그림이나 짧은 글을 남겨요.',
-  ],
-  감상가: [
-    '잠깐 멈춰 주변의 소리에 귀 기울여요.',
-    '가장 오래 기억하고 싶은 순간을 골라요.',
-  ],
-  도전가: [
-    '처음 10분은 알림을 끄고 집중해요.',
-    '한 번 더 해 보고 싶은 부분을 다시 시도해요.',
-  ],
-  추리자: [
-    '시작 전에 어떤 결과가 나올지 예상해요.',
-    '예상과 달랐던 점과 그 이유를 찾아요.',
-  ],
-  교류자: [
-    '이 경험을 소개하고 싶은 사람을 떠올려요.',
-    '친한 사람에게 오늘의 발견을 한 줄로 전해요.',
-  ],
-};
 const occasionMatch: Record<
   Occasion['id'],
   [Filters['event'], Filters['companion']]
@@ -67,12 +33,6 @@ function suitsPlace(indoor: boolean, f: Filters) {
   if (f.place !== 'random') return indoor === (f.place === 'indoor');
   return indoor || (f.weather !== 'rain' && f.weather !== 'snow');
 }
-const weatherTips = {
-  sun: '햇살이 드는 곳에서 오늘의 색 하나를 골라요.',
-  cloud: '흐린 날의 부드러운 빛을 사진으로 남겨요.',
-  rain: '잠깐 빗소리에 귀를 기울여요.',
-  snow: '따뜻한 곳에서 눈 내리는 풍경을 한 문장으로 남겨요.',
-};
 export function recommend(
   filters: Filters,
   answers: number[] | null,
@@ -83,7 +43,7 @@ export function recommend(
   const profile = personal && answers ? rankTraits(answers) : null;
   const [first, second] =
     profile?.map((t) => t.name) ?? (personal ? [filters.trait] : []);
-  const prefs = personal ? answers?.slice(interests.length) : undefined;
+  const prefs = personal ? answers?.slice(-preferences.length) : undefined;
   const event = filters.event;
   const special = occasions.filter((item) => {
     const [day, who] = occasionMatch[item.id];
@@ -169,8 +129,9 @@ export function recommend(
   const experience: Experience = {
     id: [
       a.title,
-      lead,
-      accent,
+      // 기존 도감 기록과 같은 ID를 유지해요.
+      lead === '탐구자' ? '연구자' : lead,
+      accent === '탐구자' ? '연구자' : accent,
       filters.companion,
       free,
       event,
@@ -181,20 +142,8 @@ export function recommend(
     duration: a.duration,
     minutes: a.minutes,
     estimatedCost: a.estimatedCost,
-    quests: [
-      event === 'random' ? '' : events[event],
-      ...(a.steps ?? [missions[lead][0]]),
-      filters.weather === 'random' ? '' : weatherTips[filters.weather],
-      a.steps || filters.companion === 'random'
-        ? ''
-        : {
-            alone: '혼자만의 속도로, 가장 끌리는 부분에 시간을 더 써요.',
-            friends: '친구들과 각자 가장 재미있던 순간을 하나씩 나눠요.',
-            partner: '서로의 베스트 장면을 맞혀 봐요.',
-            family: '가족이 돌아가며 다음에 하고 싶은 일을 골라요.',
-          }[filters.companion],
-      a.steps ? '' : missions[accent][1],
-    ].filter(Boolean),
+    quests: [...a.steps],
+    ...(event === 'random' ? {} : { eventTip: events[event] }),
   };
   return {
     experience,
