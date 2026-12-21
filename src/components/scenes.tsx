@@ -141,12 +141,21 @@ export const scenes: Scene[] = [
           </radialGradient>
         </defs>
         <ellipse
-          cx="185"
-          cy="52"
-          rx="165"
-          ry="30"
+          cx="180"
+          cy="62"
+          rx="215"
+          ry="34"
           fill="url(#scene-mw)"
-          transform="rotate(-10 185 52)"
+          transform="rotate(-14 180 62)"
+        />
+        <ellipse
+          cx="150"
+          cy="74"
+          rx="150"
+          ry="18"
+          fill="url(#scene-mw)"
+          transform="rotate(-14 150 74)"
+          opacity=".7"
         />
         <g fill="#b8acd0">
           <circle cx="40" cy="80" r="1.2" />
@@ -165,6 +174,16 @@ export const scenes: Scene[] = [
           <circle cx="110" cy="70" r=".9" opacity=".55" />
           <circle cx="202" cy="54" r=".8" opacity=".55" />
           <circle cx="242" cy="46" r="1.1" opacity=".7" />
+          <circle cx="18" cy="96" r="1.1" opacity=".7" />
+          <circle cx="34" cy="88" r="1.3" />
+          <circle cx="50" cy="86" r=".8" opacity=".5" />
+          <circle cx="12" cy="106" r=".9" opacity=".5" />
+          <circle cx="262" cy="24" r="1.2" />
+          <circle cx="252" cy="16" r=".9" opacity=".6" />
+          <circle cx="330" cy="12" r="1.3" />
+          <circle cx="342" cy="22" r="1" opacity=".7" />
+          <circle cx="350" cy="34" r=".9" opacity=".55" />
+          <circle cx="336" cy="44" r="1.1" opacity=".6" />
         </g>
         <circle cx="132" cy="38" r="1.3" fill="#e9c182" />
         <circle cx="220" cy="24" r="1.1" fill="#e9c182" opacity=".8" />
