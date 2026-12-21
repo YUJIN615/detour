@@ -73,7 +73,7 @@ button:disabled {
   min-height: 100dvh;
   margin: 0 auto;
   background: var(--color-cream);
-  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  padding-bottom: max(84px, calc(76px + env(safe-area-inset-bottom)));
 }
 @media (min-width: 461px) {
   .app-shell {
@@ -265,7 +265,7 @@ button:disabled {
   border-top: 1px solid var(--color-line);
   background: #f6f4ebf2;
   backdrop-filter: blur(12px);
-  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  padding: 8px 16px max(16px, calc(10px + env(safe-area-inset-bottom)));
 }
 .nav-item {
   display: flex;
