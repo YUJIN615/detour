@@ -127,16 +127,7 @@ export function recommend(
     .filter(Boolean)
     .join(' · ');
   const experience: Experience = {
-    id: [
-      a.title,
-      // 기존 도감 기록과 같은 ID를 유지해요.
-      lead === '탐구자' ? '연구자' : lead,
-      accent === '탐구자' ? '연구자' : accent,
-      filters.companion,
-      free,
-      event,
-      filters.weather,
-    ].join('/'),
+    id: a.id,
     title: a.title,
     description,
     duration: a.duration,

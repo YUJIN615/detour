@@ -1,8 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { BookOpen, Compass, Home, UserRound } from 'lucide-react';
+import { runIdMigration } from '@/features/experiences/journal';
 
 const navigation = [
   { href: '/', label: '홈', icon: Home },
@@ -13,6 +15,13 @@ const navigation = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  useEffect(() => {
+    try {
+      runIdMigration();
+    } catch {
+      // 브라우저 저장소를 쓸 수 없으면 조용히 넘어가요.
+    }
+  }, []);
   const activePath = pathname.startsWith('/collection/')
     ? '/collection'
     : pathname;

@@ -1,8 +1,9 @@
 import type { Companion } from '@/types/experience';
 import { traits } from '../personality/questions';
 type Trait = (typeof traits)[number]['name'];
-// 활동, 보조 성향, 장소, 분, 1인 예상 비용, 새로움·즉흥·활동·미션, 동행 조건, 체크리스트
+// 고유 ID(변경 금지), 활동, 보조 성향, 장소, 분, 1인 예상 비용, 새로움·즉흥·활동·미션, 동행 조건, 체크리스트
 type Row = [
+  string,
   string,
   Trait,
   'park' | 'market' | 'book' | 'museum' | 'studio' | 'street' | 'home',
@@ -15,6 +16,7 @@ type Row = [
 const groups: Record<Trait, Row[]> = {
   탐험가: [
     [
+      'd001',
       '처음 가는 골목을 15분 걷고 눈에 띈 것 3가지 사진으로 남기기',
       '감상가',
       'street',
@@ -29,6 +31,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd002',
       '버스 종점까지 가서 주변 한 바퀴 돌고 오기',
       '도전가',
       'street',
@@ -43,6 +46,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd003',
       '연인이 고른 지하철역에서 내려 가장 가까운 식당 가기',
       '교류자',
       'street',
@@ -57,6 +61,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd004',
       '전시 두 편을 보고 취향 노트 만들기',
       '감상가',
       'museum',
@@ -71,6 +76,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd005',
       '자전거를 빌려 강변을 따라 맛집 순례하기',
       '도전가',
       'park',
@@ -85,6 +91,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd006',
       '오늘의 색을 따라 걷기',
       '감상가',
       'market',
@@ -99,6 +106,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd007',
       '처음 보는 분야의 책장 열기',
       '탐구자',
       'book',
@@ -113,6 +121,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd008',
       '지도 없이 공원 한 바퀴',
       '도전가',
       'park',
@@ -127,6 +136,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd009',
       '서로 고른 책으로 여행지 찾기',
       '교류자',
       'book',
@@ -141,6 +151,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd010',
       '나무 그늘을 잇는 산책로 찾기',
       '몽상가',
       'park',
@@ -155,6 +166,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd011',
       '여행 에세이로 다음 목적지 정하기',
       '감상가',
       'book',
@@ -169,6 +181,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd012',
       '길 이름을 따라 주변 골목 탐색하기',
       '추리자',
       'park',
@@ -183,6 +196,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd013',
       '시장에서 출발해 동네 빵집 순례하기',
       '도전가',
       'market',
@@ -197,6 +211,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd014',
       '옛 사진으로 동네 산책 코스 짜기',
       '탐구자',
       'book',
@@ -211,6 +226,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd015',
       '동네 풍경으로 나만의 지도 만들기',
       '창작자',
       'park',
@@ -225,6 +241,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd016',
       '동네에서 열리는 생활 체육 수업 체험하기',
       '도전가',
       'studio',
@@ -241,6 +258,7 @@ const groups: Record<Trait, Row[]> = {
   ],
   몽상가: [
     [
+      'd017',
       '지나가다 본 가게 간판 이름으로 짧은 이야기 한 편 쓰기',
       '창작자',
       'street',
@@ -255,6 +273,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd018',
       '구름 모양으로 짧은 이야기 짓기',
       '창작자',
       'park',
@@ -269,6 +288,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd019',
       '소설 첫 문장 뒤를 상상하기',
       '추리자',
       'book',
@@ -283,6 +303,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd020',
       '미래의 나에게 편지 쓰기',
       '감상가',
       'book',
@@ -297,6 +318,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd021',
       '영화 주인공처럼 산책하기',
       '탐험가',
       'park',
@@ -311,6 +333,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd022',
       '동화 속 집을 골라 평면도 그리기',
       '창작자',
       'book',
@@ -325,6 +348,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd023',
       '벤치에서 가상의 라디오 대본 쓰기',
       '교류자',
       'park',
@@ -339,6 +363,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd024',
       '시집에서 꿈에 나온 장면 찾기',
       '감상가',
       'book',
@@ -353,6 +378,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd025',
       '백 년 뒤의 동네를 그리며 걷기',
       '탐험가',
       'park',
@@ -367,6 +393,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd026',
       '세계 신화로 가상의 도시 설계하기',
       '탐구자',
       'book',
@@ -381,6 +408,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd027',
       '두 사람이 번갈아 판타지 소설 쓰기',
       '교류자',
       'book',
@@ -395,6 +423,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd028',
       '그림자 인형극 한 장면 만들기',
       '창작자',
       'home',
@@ -411,6 +440,7 @@ const groups: Record<Trait, Row[]> = {
   ],
   탐구자: [
     [
+      'd029',
       '편의점에서 평소 안 사는 음료·과자 3개를 골라 벤치에서 맛 순위 매기기',
       '탐험가',
       'street',
@@ -425,6 +455,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd030',
       '나뭇잎 모양 세 가지 비교하기',
       '탐험가',
       'park',
@@ -439,6 +470,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd031',
       '오늘의 궁금증을 백과사전에서 찾기',
       '추리자',
       'book',
@@ -453,6 +485,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd032',
       '한 작가의 초기작과 신작 읽기',
       '감상가',
       'book',
@@ -467,6 +500,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd033',
       '산책로의 햇빛과 그늘 온도 비교하기',
       '도전가',
       'park',
@@ -481,6 +515,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd034',
       '두 권의 역사책에서 같은 사건 찾기',
       '추리자',
       'book',
@@ -495,6 +530,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd035',
       '공원의 새를 관찰하고 도감 만들기',
       '창작자',
       'park',
@@ -509,6 +545,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd036',
       '친구와 각자 관심 분야 입문서 고르기',
       '교류자',
       'book',
@@ -523,6 +560,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd037',
       '옛 지도로 동네의 변화 추적하기',
       '탐험가',
       'book',
@@ -537,6 +575,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd038',
       '시간대별 그림자 길이 기록하기',
       '감상가',
       'park',
@@ -551,6 +590,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd039',
       '과학책을 읽고 미래 기술 연표 만들기',
       '몽상가',
       'book',
@@ -565,6 +605,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd040',
       '양념 세 가지로 나만의 소스 찾기',
       '창작자',
       'home',
@@ -579,6 +620,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd041',
       '집 안의 작은 물건으로 정물 사진 실험하기',
       '감상가',
       'home',
@@ -595,6 +637,7 @@ const groups: Record<Trait, Row[]> = {
   ],
   창작자: [
     [
+      'd042',
       '동네 시장에서 이름만 아는 식재료 하나 사서 집에서 요리해 보기',
       '탐구자',
       'market',
@@ -609,6 +652,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd043',
       '도자기 공방에서 나만의 머그 만들기',
       '도전가',
       'studio',
@@ -623,6 +667,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd044',
       '필름 카메라로 동네 사진집 만들기',
       '탐험가',
       'park',
@@ -637,6 +682,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd045',
       '전시를 보고 로비에서 한 줄 드로잉 하기',
       '감상가',
       'museum',
@@ -651,6 +697,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd046',
       '책 제목 세 개로 시 쓰기',
       '몽상가',
       'book',
@@ -665,6 +712,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd047',
       '산책길 소리로 리듬 만들기',
       '도전가',
       'park',
@@ -679,6 +727,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd048',
       '좋아하는 소설 표지 다시 그리기',
       '감상가',
       'book',
@@ -693,6 +742,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd049',
       '나뭇가지 그림자로 사진 연작 찍기',
       '탐험가',
       'park',
@@ -707,6 +757,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd050',
       '도감 속 동물로 캐릭터 만들기',
       '탐구자',
       'book',
@@ -721,6 +772,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd051',
       '서로에게 그림 엽서 쓰기',
       '교류자',
       'park',
@@ -735,6 +787,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd052',
       '공원을 배경으로 무성 단편 찍기',
       '도전가',
       'park',
@@ -749,6 +802,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd053',
       '미스터리 만화 한 편 완성하기',
       '추리자',
       'book',
@@ -763,6 +817,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd054',
       '여행 사진집을 참고해 독립 잡지 기획하기',
       '탐험가',
       'book',
@@ -777,6 +832,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd055',
       '안 입는 티셔츠로 장바구니 만들기',
       '도전가',
       'home',
@@ -791,6 +847,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd056',
       '낡은 옷에 색실로 수선 자국 남기기',
       '감상가',
       'home',
@@ -807,6 +864,7 @@ const groups: Record<Trait, Row[]> = {
   ],
   감상가: [
     [
+      'd057',
       '집 근처 서점에서 제목만 보고 책 한 권 고르기',
       '몽상가',
       'book',
@@ -821,6 +879,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd058',
       '향을 비교하며 스페셜티 커피 시음하기',
       '탐구자',
       'studio',
@@ -835,6 +894,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd059',
       '야외에서 계절 과일 피크닉 즐기기',
       '교류자',
       'park',
@@ -849,6 +909,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd060',
       '바람 소리를 들으며 쉬기',
       '몽상가',
       'park',
@@ -863,6 +924,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd061',
       '상설 전시에서 마음에 드는 작품 하나 고르기',
       '창작자',
       'museum',
@@ -877,6 +939,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd062',
       '서로 좋아하는 시 한 편 골라주기',
       '교류자',
       'book',
@@ -891,6 +954,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd063',
       '계절의 색을 찾아 걷기',
       '탐험가',
       'park',
@@ -905,6 +969,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd064',
       '전시실에서 같은 소재를 쓴 작품 비교하기',
       '탐구자',
       'museum',
@@ -919,6 +984,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd065',
       '좋아하는 음악과 함께 피크닉하기',
       '몽상가',
       'park',
@@ -933,6 +999,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd066',
       '결말을 가리고 단편 소설 읽기',
       '추리자',
       'book',
@@ -947,6 +1014,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd067',
       '오후부터 노을까지 빛의 변화 담기',
       '창작자',
       'park',
@@ -961,6 +1029,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd068',
       '평소 읽지 않던 장르의 장편 읽기',
       '도전가',
       'book',
@@ -975,6 +1044,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd069',
       '에세이 속 풍경을 찾아 천천히 걷기',
       '탐험가',
       'park',
@@ -989,6 +1059,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd070',
       '차 한 잔이 식는 동안 향 즐기기',
       '탐구자',
       'home',
@@ -1003,6 +1074,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd071',
       '연인과 둘만의 작은 영화제 열기',
       '교류자',
       'home',
@@ -1019,6 +1091,7 @@ const groups: Record<Trait, Row[]> = {
   ],
   도전가: [
     [
+      'd072',
       '혼자 보내는 하루, 모든 선택을 동전이나 주사위에 맡기기',
       '탐험가',
       'home',
@@ -1033,6 +1106,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd073',
       '걷기와 가벼운 달리기 번갈아 하기',
       '탐험가',
       'park',
@@ -1047,6 +1121,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd074',
       '원서 한 페이지 끝까지 읽기',
       '탐구자',
       'book',
@@ -1061,6 +1136,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd075',
       '멈추지 않고 10분 글쓰기 세 번',
       '창작자',
       'book',
@@ -1075,6 +1151,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd076',
       '친구와 걸음 수 맞춰 걷기',
       '교류자',
       'park',
@@ -1089,6 +1166,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd077',
       '산책로 5km 완주하기',
       '탐험가',
       'park',
@@ -1103,6 +1181,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd078',
       '논리 퍼즐 한 단계 높여 풀기',
       '추리자',
       'book',
@@ -1117,6 +1196,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd079',
       '시 한 편 외워서 적어보기',
       '감상가',
       'book',
@@ -1131,6 +1211,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd080',
       '휴식하며 동네 만 보 걷기',
       '탐험가',
       'park',
@@ -1145,6 +1226,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd081',
       '휴대폰 없이 책 한 권 완독하기',
       '몽상가',
       'book',
@@ -1159,6 +1241,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd082',
       '하루 동안 동네 풍경 열 컷 그리기',
       '창작자',
       'market',
@@ -1173,6 +1256,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd083',
       '냉장고에 남은 재료로 모둠전 부치기',
       '창작자',
       'home',
@@ -1189,6 +1273,7 @@ const groups: Record<Trait, Row[]> = {
   ],
   추리자: [
     [
+      'd084',
       '안내판 일부만 보고 위치 찾기',
       '탐험가',
       'museum',
@@ -1203,6 +1288,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd085',
       '추리 소설 첫 장에서 복선 찾기',
       '몽상가',
       'book',
@@ -1217,6 +1303,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd086',
       '청구기호만 보고 책 찾아가기',
       '탐구자',
       'book',
@@ -1231,6 +1318,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd087',
       '서로 찍은 확대 사진의 장소 맞히기',
       '교류자',
       'market',
@@ -1245,6 +1333,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd088',
       '추리 단편의 범인과 동기 맞히기',
       '감상가',
       'book',
@@ -1259,6 +1348,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd089',
       '공원 지도로 보물찾기 문제 만들기',
       '창작자',
       'park',
@@ -1273,6 +1363,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd090',
       '수학 퀴즈 다섯 개 풀기',
       '도전가',
       'book',
@@ -1287,6 +1378,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd091',
       '사라진 옛 지명을 자료에서 추적하기',
       '탐구자',
       'book',
@@ -1301,6 +1393,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd092',
       '시장 간판으로 암호 산책 코스 만들기',
       '탐험가',
       'market',
@@ -1315,6 +1408,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd093',
       '두 작가의 탐정 수사법 비교하기',
       '감상가',
       'book',
@@ -1329,6 +1423,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd094',
       '사진 속 사물로 집 안 탈출 게임 만들기',
       '교류자',
       'home',
@@ -1345,6 +1440,7 @@ const groups: Record<Trait, Row[]> = {
   ],
   교류자: [
     [
+      'd095',
       '친구와 오늘의 미션 카드를 한 장씩 써서 교환하고 수행하기',
       '도전가',
       'street',
@@ -1359,6 +1455,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd096',
       '가족이 각자 동네 보물 장소 하나를 정해 서로 안내하기',
       '탐험가',
       'street',
@@ -1373,6 +1470,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd097',
       '친구에게 산책길 음성 편지 보내기',
       '감상가',
       'park',
@@ -1387,6 +1485,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd098',
       '소중한 사람에게 추천할 책 고르기',
       '탐구자',
       'book',
@@ -1401,6 +1500,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd099',
       '둘이 번갈아 산책 방향 정하기',
       '탐험가',
       'park',
@@ -1415,6 +1515,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd100',
       '친구와 책 속 한 문장 교환하기',
       '몽상가',
       'book',
@@ -1429,6 +1530,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd101',
       '각자 간식 하나씩 준비해 나눠 먹기',
       '감상가',
       'park',
@@ -1443,6 +1545,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd102',
       '함께 읽을 책 후보 세 권 소개글 쓰기',
       '창작자',
       'book',
@@ -1457,6 +1560,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd103',
       '사진 단서로 서로의 산책 코스 찾기',
       '추리자',
       'park',
@@ -1471,6 +1575,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd104',
       '가족 추억을 담을 인터뷰 질문집 만들기',
       '탐구자',
       'book',
@@ -1485,6 +1590,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd105',
       '친구들과 번갈아 동네 가이드 맡기',
       '도전가',
       'market',
@@ -1499,6 +1605,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd106',
       '지인들의 추천 도서를 읽고 답장 쓰기',
       '몽상가',
       'book',
@@ -1513,6 +1620,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd107',
       '친구와 하루 팝업 식당 열기',
       '창작자',
       'home',
@@ -1527,6 +1635,7 @@ const groups: Record<Trait, Row[]> = {
       ],
     ],
     [
+      'd108',
       '가족의 손맛을 담은 레시피북 만들기',
       '탐구자',
       'home',
@@ -1545,6 +1654,7 @@ const groups: Record<Trait, Row[]> = {
 export const catalog = traits.flatMap(({ name }) =>
   groups[name].map(
     ([
+      id,
       title,
       secondary,
       venue,
@@ -1555,6 +1665,7 @@ export const catalog = traits.flatMap(({ name }) =>
       steps,
     ]) =>
       ({
+        id,
         title,
         primary: name,
         secondary,

@@ -1,3 +1,4 @@
+import { catalog } from './catalog';
 import type { Experience } from '@/types/experience';
 
 const key = 'detour.saved-experiences.v1';
@@ -56,4 +57,36 @@ export function removeSavedExperience(id: string) {
       !(item && typeof item === 'object' && 'id' in item && item.id === id),
   );
   localStorage.setItem(key, JSON.stringify(remaining));
+}
+
+const journalPrefix = 'detour.journal.v1.';
+
+// 조건이 섞여 있던 예전 ID('제목/성향/…')를 카탈로그 고유 ID로 옮겨요.
+export function migrateLegacyIds(): [string, string][] {
+  const saved = readSavedExperiences();
+  const pairs: [string, string][] = [];
+  const next: Experience[] = [];
+  for (const item of saved) {
+    let moved = item;
+    if (item.id.includes('/') && !item.id.startsWith('occasion-')) {
+      const activity = catalog.find((a) => a.title === item.title);
+      if (activity) {
+        pairs.push([item.id, activity.id]);
+        moved = { ...item, id: activity.id };
+      }
+    }
+    // 같은 활동이 조건만 달리 저장돼 있었다면 첫 기록만 남겨요.
+    if (!next.some((x) => x.id === moved.id)) next.push(moved);
+  }
+  if (!pairs.length && next.length === saved.length) return [];
+  localStorage.setItem(key, JSON.stringify(next));
+  for (const [oldId, newId] of pairs) {
+    const record = localStorage.getItem(journalPrefix + oldId);
+    if (record !== null) {
+      if (localStorage.getItem(journalPrefix + newId) === null)
+        localStorage.setItem(journalPrefix + newId, record);
+      localStorage.removeItem(journalPrefix + oldId);
+    }
+  }
+  return pairs;
 }

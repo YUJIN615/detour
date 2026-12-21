@@ -1,5 +1,9 @@
 import { catalog } from './catalog';
-import { removeSavedExperience, saveExperience } from './storage';
+import {
+  migrateLegacyIds,
+  removeSavedExperience,
+  saveExperience,
+} from './storage';
 import type { Experience } from '@/types/experience';
 import { events } from './filters';
 
@@ -27,7 +31,9 @@ export function description(item: Experience) {
 const key = (id: string) => 'detour.journal.v1.' + id;
 export function readJournal(item: Experience): Journal {
   const raw = localStorage.getItem(key(item.id));
-  const activity = catalog.find((a) => a.title === item.title);
+  const activity =
+    catalog.find((a) => a.id === item.id) ??
+    catalog.find((a) => a.title === item.title);
   const steps = activity?.steps ?? item.quests;
   if (raw) {
     const saved: Journal = JSON.parse(raw);
@@ -137,4 +143,46 @@ export async function deleteEntry(item: Experience) {
     throw error;
   }
   window.dispatchEvent(new Event('detour-saved'));
+}
+
+// 예전 ID로 저장된 사진의 연결(entry)을 새 ID로 옮겨요.
+export async function migratePhotoEntries(pairs: [string, string][]) {
+  if (!pairs.length) return;
+  await photos('readwrite', (store) => {
+    const byEntry = store.index('entry');
+    for (const [oldId, newId] of pairs) {
+      const request = byEntry.getAll(oldId);
+      request.onsuccess = () => {
+        for (const photo of request.result as Photo[])
+          store.put({ ...photo, entry: newId });
+      };
+    }
+    return () => undefined;
+  });
+}
+
+// 레거시 ID 이전을 실행해요. 사진 연결 이전이 실패하면 보류 목록으로 남겨
+// 다음 방문에 다시 시도해요.
+const pendingKey = 'detour.photo-migration.v1';
+export function runIdMigration() {
+  let pairs: [string, string][] = [];
+  try {
+    const stored: unknown = JSON.parse(
+      localStorage.getItem(pendingKey) ?? '[]',
+    );
+    if (Array.isArray(stored)) pairs = stored as [string, string][];
+  } catch {
+    pairs = [];
+  }
+  const moved = migrateLegacyIds();
+  if (moved.length) {
+    pairs = [...pairs, ...moved];
+    localStorage.setItem(pendingKey, JSON.stringify(pairs));
+    window.dispatchEvent(new Event('detour-saved'));
+    window.dispatchEvent(new Event('detour-journal'));
+  }
+  if (!pairs.length) return;
+  migratePhotoEntries(pairs)
+    .then(() => localStorage.removeItem(pendingKey))
+    .catch(() => undefined);
 }
