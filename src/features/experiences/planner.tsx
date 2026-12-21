@@ -148,91 +148,110 @@ export function Planner({ random = false }: { random?: boolean }) {
           />
         )}
         {!random && <Options value={context} change={setContext} />}
-        <button
-          className={
-            random ? 'primary-button mystery-button' : 'primary-button'
-          }
-          type="submit"
-        >
-          {random ? (
-            <Dices size={19} aria-hidden="true" />
-          ) : (
-            <ArrowRight size={19} aria-hidden="true" />
-          )}
-          {card
-            ? card.remaining
-              ? '다른 탐험 만나기'
-              : '처음부터 다시 보기'
-            : '탐험 카드 펼치기'}
-        </button>
+        {!card && (
+          <button
+            className={
+              random ? 'primary-button mystery-button' : 'primary-button'
+            }
+            type="submit"
+          >
+            {random ? (
+              <Dices size={19} aria-hidden="true" />
+            ) : (
+              <ArrowRight size={19} aria-hidden="true" />
+            )}
+            탐험 카드 펼치기
+          </button>
+        )}
         <p className="sample-notice">비용과 시간은 예상치예요.</p>
       </form>
       {!card && message && <p role="status">{message}</p>}
       {card && result && (
-        <section ref={output} className="result-card" aria-live="polite">
-          <p
-            className={random ? 'eyebrow eyebrow-mystery mono' : 'eyebrow mono'}
-          >
-            {card.total}개 중 {card.total - card.remaining}번째 탐험
-          </p>
-          <h2>{result.title}</h2>
-          <p>{result.description}</p>
-          <div className="result-meta">
-            <span>약 {result.minutes}분</span>
-            <span>
-              {result.estimatedCost === 0
-                ? '무료로 즐기기'
-                : `예상 ${result.estimatedCost.toLocaleString('ko-KR')}원`}
-            </span>
-          </div>
-          <h3 className="plan-heading">
-            {card.free
-              ? '마음 가는 것만 해봐요'
-              : random && mystery
-                ? '오늘의 첫 번째 미션'
-                : '오늘의 미션'}
-          </h3>
-          <ol className="quest-list">
-            {(random && mystery
-              ? result.quests.slice(0, 1)
-              : result.quests
-            ).map((quest) => (
-              <li key={quest}>{quest}</li>
-            ))}
-            {random && mystery && result.quests.length > 1 && (
-              <li className="quest-locked">
-                나머지 {result.quests.length - 1}단계는 진행하면서 하나씩
-                공개돼요.
-              </li>
-            )}
-          </ol>
-          {result.eventTip && (
-            <p className="sample-notice">💡 {result.eventTip}</p>
-          )}
-          <button
-            className="secondary-button"
-            onClick={() => {
-              try {
-                saveExperience(random ? { ...result, mystery: true } : result);
-                setMessage('경험 도감에 저장했어요.');
-              } catch {
-                setMessage(
-                  '브라우저 저장 공간을 사용할 수 없어요. 설정을 확인해 주세요.',
-                );
+        <>
+          <section ref={output} className="result-card" aria-live="polite">
+            <p
+              className={
+                random ? 'eyebrow eyebrow-mystery mono' : 'eyebrow mono'
               }
-            }}
-          >
-            {message === '경험 도감에 저장했어요.' ? (
-              <Check size={17} aria-hidden="true" />
-            ) : (
-              <Bookmark size={17} aria-hidden="true" />
+            >
+              {card.total}개 중 {card.total - card.remaining}번째 탐험
+            </p>
+            <h2>{result.title}</h2>
+            <p>{result.description}</p>
+            <div className="result-meta">
+              <span>약 {result.minutes}분</span>
+              <span>
+                {result.estimatedCost === 0
+                  ? '무료로 즐기기'
+                  : `예상 ${result.estimatedCost.toLocaleString('ko-KR')}원`}
+              </span>
+            </div>
+            <h3 className="plan-heading">
+              {card.free
+                ? '마음 가는 것만 해봐요'
+                : random && mystery
+                  ? '오늘의 첫 번째 미션'
+                  : '오늘의 미션'}
+            </h3>
+            <ol className="quest-list">
+              {(random && mystery
+                ? result.quests.slice(0, 1)
+                : result.quests
+              ).map((quest) => (
+                <li key={quest}>{quest}</li>
+              ))}
+              {random && mystery && result.quests.length > 1 && (
+                <li className="quest-locked">
+                  나머지 {result.quests.length - 1}단계는 진행하면서 하나씩
+                  공개돼요.
+                </li>
+              )}
+            </ol>
+            {result.eventTip && (
+              <p className="sample-notice">💡 {result.eventTip}</p>
             )}
-            경험 도감에 저장
+            <button
+              className="secondary-button"
+              onClick={() => {
+                try {
+                  saveExperience(
+                    random ? { ...result, mystery: true } : result,
+                  );
+                  setMessage('경험 도감에 저장했어요.');
+                } catch {
+                  setMessage(
+                    '브라우저 저장 공간을 사용할 수 없어요. 설정을 확인해 주세요.',
+                  );
+                }
+              }}
+            >
+              {message === '경험 도감에 저장했어요.' ? (
+                <Check size={17} aria-hidden="true" />
+              ) : (
+                <Bookmark size={17} aria-hidden="true" />
+              )}
+              경험 도감에 저장
+            </button>
+            <p role="status" className="storage-message">
+              {message}
+            </p>
+          </section>
+          <button
+            type="button"
+            className={
+              (random ? 'primary-button mystery-button' : 'primary-button') +
+              ' again-button'
+            }
+            onClick={generate}
+          >
+            {random ? (
+              <Dices size={19} aria-hidden="true" />
+            ) : (
+              <ArrowRight size={19} aria-hidden="true" />
+            )}
+            {card.remaining ? '다른 탐험 만나기' : '처음부터 다시 보기'}
           </button>
-          <p role="status" className="storage-message">
-            {message}
-          </p>
-        </section>
+        </>
       )}
     </div>
   );

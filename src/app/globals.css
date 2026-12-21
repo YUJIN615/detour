@@ -526,8 +526,8 @@ button:disabled {
 }
 .result-card > p:not(.eyebrow),
 .saved-card > p {
-  margin: 0;
-  font-size: 13px;
+  margin: 4px 0 0 4px;
+  font-size: 12px;
   line-height: 1.85;
   color: var(--color-muted);
   word-break: keep-all;
@@ -602,6 +602,11 @@ button:disabled {
 }
 .storage-message:empty {
   display: none;
+}
+
+.again-button {
+  width: 100%;
+  margin-top: 16px;
 }
 
 /* ---------- empty state / collection ---------- */
