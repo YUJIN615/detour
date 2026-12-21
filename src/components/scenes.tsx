@@ -145,9 +145,9 @@ export const scenes: Scene[] = [
           <filter
             id="scene-mw-soft"
             x="-30%"
-            y="-30%"
+            y="-60%"
             width="160%"
-            height="160%"
+            height="220%"
           >
             <feGaussianBlur stdDeviation="5" />
           </filter>
@@ -159,49 +159,48 @@ export const scenes: Scene[] = [
           filter="url(#scene-mw-soft)"
         >
           <path
-            d="M-20 102C40 62 95 60 155 88C210 114 245 106 295 70C325 48 352 36 380 26"
-            strokeWidth="46"
-            strokeOpacity=".14"
+            d="M-20 100C40 68 95 66 155 88C210 110 245 104 295 72C325 52 352 42 380 30"
+            strokeWidth="60"
+            strokeOpacity=".1"
           />
           <path
-            d="M-20 102C40 62 95 60 155 88C210 114 245 106 295 70C325 48 352 36 380 26"
-            strokeWidth="24"
-            strokeOpacity=".18"
+            d="M-20 100C40 68 95 66 155 88C210 110 245 104 295 72C325 52 352 42 380 30"
+            strokeWidth="34"
+            strokeOpacity=".13"
           />
         </g>
         <g stroke="#b8acd0" strokeWidth="1.6" strokeLinecap="round">
-          <path d="M66 39.5v9m-4.5-4.5h9M223 128.5v9m-4.5-4.5h9M314 24.5v9m-4.5-4.5h9" />
+          <path d="M66 41.5v9m-4.5-4.5h9M222 128.5v9m-4.5-4.5h9M314 26.5v9m-4.5-4.5h9" />
         </g>
         <g fill="#b8acd0">
-          <circle cx="13" cy="81" r="1.0" opacity="0.59" />
-          <circle cx="28" cy="71" r="1.1" opacity="0.75" />
-          <circle cx="41" cy="67" r="1.5" opacity="0.58" />
-          <circle cx="49" cy="65" r="1.4" opacity="0.7" />
-          <circle cx="68" cy="64" r="1.3" opacity="0.77" />
-          <circle cx="82" cy="76" r="1.1" opacity="0.8" />
-          <circle cx="99" cy="63" r="1.1" opacity="0.65" />
-          <circle cx="107" cy="66" r="0.9" opacity="0.6" />
-          <circle cx="122" cy="65" r="1.5" opacity="0.55" />
-          <circle cx="134" cy="73" r="1.6" opacity="0.73" />
-          <circle cx="148" cy="76" r="1.0" opacity="0.59" />
+          <circle cx="13" cy="83" r="1.0" opacity="0.59" />
+          <circle cx="28" cy="73" r="1.1" opacity="0.75" />
+          <circle cx="41" cy="70" r="1.5" opacity="0.58" />
+          <circle cx="49" cy="68" r="1.4" opacity="0.7" />
+          <circle cx="68" cy="67" r="1.3" opacity="0.77" />
+          <circle cx="82" cy="81" r="1.1" opacity="0.8" />
+          <circle cx="98" cy="66" r="1.1" opacity="0.65" />
+          <circle cx="107" cy="69" r="0.9" opacity="0.6" />
+          <circle cx="121" cy="67" r="1.5" opacity="0.55" />
+          <circle cx="134" cy="75" r="1.6" opacity="0.73" />
+          <circle cx="147" cy="76" r="1.0" opacity="0.59" />
           <circle cx="157" cy="98" r="0.9" opacity="0.66" />
-          <circle cx="172" cy="90" r="1.2" opacity="0.86" />
-          <circle cx="185" cy="89" r="1.4" opacity="0.74" />
-          <circle cx="194" cy="107" r="1.0" opacity="0.67" />
-          <circle cx="209" cy="113" r="0.8" opacity="0.63" />
-          <circle cx="220" cy="101" r="0.9" opacity="0.75" />
-          <circle cx="225" cy="111" r="1.1" opacity="0.58" />
-          <circle cx="235" cy="99" r="1.1" opacity="0.83" />
-          <circle cx="248" cy="106" r="0.9" opacity="0.72" />
+          <circle cx="172" cy="88" r="1.2" opacity="0.86" />
+          <circle cx="185" cy="87" r="1.4" opacity="0.74" />
+          <circle cx="194" cy="105" r="1.0" opacity="0.67" />
+          <circle cx="209" cy="112" r="0.8" opacity="0.63" />
+          <circle cx="220" cy="99" r="0.9" opacity="0.75" />
+          <circle cx="225" cy="110" r="1.1" opacity="0.58" />
+          <circle cx="235" cy="97" r="1.1" opacity="0.83" />
+          <circle cx="247" cy="106" r="0.9" opacity="0.72" />
           <circle cx="262" cy="101" r="1.5" opacity="0.66" />
-          <circle cx="262" cy="82" r="1.1" opacity="0.77" />
+          <circle cx="262" cy="81" r="1.1" opacity="0.77" />
           <circle cx="274" cy="81" r="0.8" />
-          <circle cx="305" cy="68" r="0.9" opacity="0.87" />
-          <circle cx="332" cy="38" r="0.9" opacity="0.74" />
-          <circle cx="341" cy="39" r="1.1" opacity="0.81" />
+          <circle cx="305" cy="71" r="0.9" opacity="0.87" />
+          <circle cx="343" cy="52" r="0.8" opacity="0.63" />
         </g>
-        <circle cx="109" cy="81" r="1.3" fill="#e9c182" />
-        <circle cx="342" cy="30" r="1.1" fill="#e9c182" opacity=".8" />
+        <circle cx="109" cy="84" r="1.3" fill="#e9c182" />
+        <circle cx="343" cy="35" r="1.1" fill="#e9c182" opacity=".8" />
         <g stroke="#a8b99d" strokeOpacity=".5" strokeWidth="1">
           <ellipse cx="90" cy="110" rx="70" ry="32" />
           <ellipse cx="91" cy="112" rx="48" ry="21" />
