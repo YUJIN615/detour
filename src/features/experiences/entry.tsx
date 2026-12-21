@@ -9,6 +9,7 @@ import {
   Check,
   ImagePlus,
   ListChecks,
+  Lock,
   NotebookPen,
   Pencil,
   Plus,
@@ -16,7 +17,12 @@ import {
   X,
 } from 'lucide-react';
 import type { Experience } from '@/types/experience';
-import { readSavedExperiences } from './storage';
+import {
+  readSavedExperiences,
+  savedSnapshot,
+  subscribeSaved,
+  updateSavedExperience,
+} from './storage';
 import {
   addPhotos,
   deleteEntry,
@@ -31,23 +37,23 @@ import {
 } from './journal';
 import styles from './journal.module.css';
 
-const subscribe = () => () => {};
 export function Entry({ slug }: { slug: string }) {
-  const ready = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
+  const snapshot = useSyncExternalStore(
+    subscribeSaved,
+    savedSnapshot,
+    () => null,
   );
-  const item = ready
-    ? readSavedExperiences().find((x) => slugFor(x.id) === slug)
-    : null;
+  const item =
+    snapshot !== null
+      ? readSavedExperiences().find((x) => slugFor(x.id) === slug)
+      : null;
   return (
     <div className={'inner-page ' + styles.page}>
       <Link href="/collection" className="back-link">
         <ArrowLeft size={16} aria-hidden />
         경험 도감
       </Link>
-      {!ready ? (
+      {snapshot === null ? (
         <p>기록을 열고 있어요.</p>
       ) : item ? (
         <Editor item={item} />
@@ -85,6 +91,14 @@ function Editor({ item }: { item: Experience }) {
     return <p>기록을 불러오지 못했어요. 브라우저 저장 설정을 확인해 주세요.</p>;
   const { checklist, memo, date } = record;
   const count = checklist.filter((c) => c.done).length;
+  const firstUndone = checklist.findIndex((c) => !c.done);
+  const concealed =
+    item.mystery && firstUndone !== -1
+      ? checklist.filter((c, i) => !c.done && i > firstUndone).length
+      : 0;
+  const shown = concealed
+    ? checklist.filter((c, i) => c.done || i <= firstUndone)
+    : checklist;
   function add() {
     const id = crypto.randomUUID();
     setFocusId(id);
@@ -118,22 +132,25 @@ function Editor({ item }: { item: Experience }) {
             <small>
               {count}/{checklist.length}
             </small>
+            {concealed > 0 && <em className={styles.mysteryTag}>미스터리</em>}
           </h2>
-          <button
-            type="button"
-            onClick={() => {
-              if (editing)
-                update({
-                  ...record,
-                  checklist: checklist.filter((c) => c.text.trim()),
-                });
-              setFocusId('');
-              setEditing(!editing);
-            }}
-          >
-            {editing ? <Check size={14} /> : <Pencil size={14} />}
-            {editing ? '완료' : '수정'}
-          </button>
+          {concealed === 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                if (editing)
+                  update({
+                    ...record,
+                    checklist: checklist.filter((c) => c.text.trim()),
+                  });
+                setFocusId('');
+                setEditing(!editing);
+              }}
+            >
+              {editing ? <Check size={14} /> : <Pencil size={14} />}
+              {editing ? '완료' : '수정'}
+            </button>
+          )}
         </div>
         <progress
           aria-label="체크리스트 진행률"
@@ -141,7 +158,7 @@ function Editor({ item }: { item: Experience }) {
           value={count}
         />
         <ul>
-          {checklist.map((c, i) => {
+          {shown.map((c, i) => {
             const patch = (changes: Partial<typeof c>) =>
               update({
                 ...record,
@@ -187,10 +204,35 @@ function Editor({ item }: { item: Experience }) {
             );
           })}
         </ul>
-        <button className={styles.add} onClick={add}>
-          <Plus size={16} />
-          항목 추가
-        </button>
+        {concealed > 0 && (
+          <div className={styles.lockedRow}>
+            <Lock size={15} aria-hidden />
+            아직 공개되지 않은 {concealed}단계 — 지금 단계를 완료하면 다음이
+            열려요.
+          </div>
+        )}
+        {concealed > 0 && (
+          <button
+            type="button"
+            className={styles.reveal}
+            onClick={() => {
+              if (
+                window.confirm(
+                  '남은 단계를 모두 공개할까요? 미스터리가 풀려요.',
+                )
+              )
+                updateSavedExperience(item.id, { mystery: false });
+            }}
+          >
+            미리 전체 보기
+          </button>
+        )}
+        {concealed === 0 && (
+          <button className={styles.add} onClick={add}>
+            <Plus size={16} />
+            항목 추가
+          </button>
+        )}
       </section>
       <section className={styles.panel}>
         <h2>

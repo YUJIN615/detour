@@ -50,6 +50,15 @@ export function savedSnapshot() {
   }
 }
 
+export function updateSavedExperience(id: string, patch: Partial<Experience>) {
+  const saved = readSavedExperiences();
+  const next = saved.map((item) =>
+    item.id === id ? { ...item, ...patch } : item,
+  );
+  localStorage.setItem(key, JSON.stringify(next));
+  window.dispatchEvent(new Event('detour-saved'));
+}
+
 export function removeSavedExperience(id: string) {
   const saved: unknown[] = JSON.parse(localStorage.getItem(key) ?? '[]');
   const remaining = saved.filter(

@@ -172,12 +172,24 @@ export function Planner({ random = false }: { random?: boolean }) {
             </span>
           </div>
           <h3 className="plan-heading">
-            {card.free ? '마음 가는 것만 해봐요' : '오늘의 미션'}
+            {card.free
+              ? '마음 가는 것만 해봐요'
+              : random
+                ? '오늘의 첫 번째 미션'
+                : '오늘의 미션'}
           </h3>
           <ol className="quest-list">
-            {result.quests.map((quest) => (
-              <li key={quest}>{quest}</li>
-            ))}
+            {(random ? result.quests.slice(0, 1) : result.quests).map(
+              (quest) => (
+                <li key={quest}>{quest}</li>
+              ),
+            )}
+            {random && result.quests.length > 1 && (
+              <li className="quest-locked">
+                나머지 {result.quests.length - 1}단계는 진행하면서 하나씩
+                공개돼요.
+              </li>
+            )}
           </ol>
           {result.eventTip && (
             <p className="sample-notice">💡 {result.eventTip}</p>
@@ -186,7 +198,7 @@ export function Planner({ random = false }: { random?: boolean }) {
             className="secondary-button"
             onClick={() => {
               try {
-                saveExperience(result);
+                saveExperience(random ? { ...result, mystery: true } : result);
                 setMessage('경험 도감에 저장했어요.');
               } catch {
                 setMessage(

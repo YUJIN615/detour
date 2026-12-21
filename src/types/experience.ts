@@ -10,6 +10,8 @@ export interface Experience {
   estimatedCost: number;
   quests: string[];
   eventTip?: string;
+  // 우연에 맡기기에서 저장한 활동: 단계를 하나씩 공개해요.
+  mystery?: boolean;
 }
 
 export interface PlanContext {

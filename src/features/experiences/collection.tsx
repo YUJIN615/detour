@@ -40,6 +40,10 @@ function Row({ item, index }: { item: Experience; index: number }) {
       <h2>{item.title}</h2>
       <p>{description(item)}</p>
       <div className="result-meta">
+        {item.mystery &&
+          (!progress || progress.done < progress.total || !progress.total) && (
+            <span className={styles.mysteryChip}>미스터리</span>
+          )}
         <span>{progress?.date || item.minutes + '분'}</span>
         {progress && (
           <span>

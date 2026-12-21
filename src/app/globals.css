@@ -552,6 +552,16 @@ button:disabled {
   border-color: var(--color-mystery);
   color: var(--color-mystery-deep);
 }
+.quest-list li.quest-locked {
+  color: var(--color-mystery-deep);
+}
+.quest-list li.quest-locked::before {
+  content: '?';
+  border-color: var(--color-mystery);
+  color: var(--color-mystery-deep);
+  background: #b8acd022;
+}
+
 .storage-message {
   margin: 12px 0 0;
   font-size: 12px;
