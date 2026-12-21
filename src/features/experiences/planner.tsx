@@ -35,7 +35,7 @@ export function Planner({ random = false }: { random?: boolean }) {
     match: profile ? 'close' : 'random',
     ...optional,
   };
-  const [mystery, setMystery] = useState(true);
+  const [mystery, setMystery] = useState(false);
   const [card, setCard] = useState<ReturnType<typeof recommend>>(null);
   const result = card?.experience;
   const [message, setMessage] = useState('');
