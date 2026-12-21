@@ -35,6 +35,7 @@ export function Planner({ random = false }: { random?: boolean }) {
     match: profile ? 'close' : 'random',
     ...optional,
   };
+  const [mystery, setMystery] = useState(true);
   const [card, setCard] = useState<ReturnType<typeof recommend>>(null);
   const result = card?.experience;
   const [message, setMessage] = useState('');
@@ -127,6 +128,32 @@ export function Planner({ random = false }: { random?: boolean }) {
             ))}
           </div>
         </fieldset>
+        {random && (
+          <fieldset>
+            <legend>미션은 어떻게 볼까요?</legend>
+            <div className="choice-grid">
+              {(
+                [
+                  { value: true, label: '미스터리', sub: '하나씩 공개돼요' },
+                  { value: false, label: '전체 공개', sub: '미리 보고 골라요' },
+                ] as const
+              ).map((choice) => (
+                <label key={choice.label} className="choice">
+                  <input
+                    type="radio"
+                    name="mystery"
+                    checked={mystery === choice.value}
+                    onChange={() => setMystery(choice.value)}
+                  />
+                  <span>
+                    <b>{choice.label}</b>
+                    <small>{choice.sub}</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )}
         {!random && (
           <CompanionSelect
             value={context.companion}
@@ -174,17 +201,18 @@ export function Planner({ random = false }: { random?: boolean }) {
           <h3 className="plan-heading">
             {card.free
               ? '마음 가는 것만 해봐요'
-              : random
+              : random && mystery
                 ? '오늘의 첫 번째 미션'
                 : '오늘의 미션'}
           </h3>
           <ol className="quest-list">
-            {(random ? result.quests.slice(0, 1) : result.quests).map(
-              (quest) => (
-                <li key={quest}>{quest}</li>
-              ),
-            )}
-            {random && result.quests.length > 1 && (
+            {(random && mystery
+              ? result.quests.slice(0, 1)
+              : result.quests
+            ).map((quest) => (
+              <li key={quest}>{quest}</li>
+            ))}
+            {random && mystery && result.quests.length > 1 && (
               <li className="quest-locked">
                 나머지 {result.quests.length - 1}단계는 진행하면서 하나씩
                 공개돼요.
